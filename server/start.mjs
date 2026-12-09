@@ -1,11 +1,13 @@
 import {initializeApp,applicationDefault} from "firebase-admin/app";
 import {getAuth} from "firebase-admin/auth";
+import {readFileSync} from "node:fs";
 import {createApi} from "./api.mjs";
 const projectId="art-university-29055";
 if(process.env.FIREBASE_AUTH_EMULATOR_HOST)throw Error("Authentication emulator is not allowed in this service.");
 if(!process.env.GOOGLE_APPLICATION_CREDENTIALS)throw Error("Mount a local Firebase credential file first.");
 const app=initializeApp({credential:applicationDefault(),projectId});
 const auth=getAuth(app);
-const server=createApi({verify:token=>auth.verifyIdToken(token,true)});
+const localTest=process.env.ENABLE_LOCAL_TEST==="1";
+const server=createApi({verify:token=>auth.verifyIdToken(token,true),origins:["https://leglerisaac.github.io",...(localTest?["http://localhost:8088"]:[])],localTestHtml:localTest?readFileSync(new URL("./local-test.html",import.meta.url),"utf8"):null});
 server.listen(8080,"0.0.0.0",()=>console.log("Art University Phase 3 API listening on container port 8080; uploads disabled."));
 for(const signal of ["SIGTERM","SIGINT"])process.on(signal,()=>server.close(()=>process.exit(0)));
