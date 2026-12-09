@@ -1,0 +1,6 @@
+*
+!package.json
+!api.mjs
+!policy.mjs
+!start.mjs
+!security.test.mjs
