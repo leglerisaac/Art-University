@@ -24,11 +24,12 @@ jobs:
           node --check app.js
           node --check firebase-config.js
           node --check firebase-auth.js
+          node --check firebase-sync.js
       - uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
           mkdir site
-          cp index.html style.css app.js curriculum.js firebase-config.js firebase-auth.js site/
+          cp index.html style.css app.js curriculum.js firebase-config.js firebase-auth.js firebase-sync.js site/
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
