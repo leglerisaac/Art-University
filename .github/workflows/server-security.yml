@@ -1,0 +1,26 @@
+name: Phase 3 security tests
+on:
+  push:
+    paths:
+      - 'server/**'
+      - '.github/workflows/server-security.yml'
+  pull_request:
+    paths:
+      - 'server/**'
+      - '.github/workflows/server-security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check syntax and run security tests
+        working-directory: server
+        run: |
+          node --check start.mjs
+          node --test security.test.mjs
