@@ -15,7 +15,7 @@ async function readJson(req){
   for await(const chunk of req){total+=chunk.length;if(total>MAX_BODY)throw new HttpError(413,"body_size","Metadata exceeds 16 KiB.");chunks.push(chunk)}
   try{return JSON.parse(Buffer.concat(chunks).toString("utf8"))}catch{throw new HttpError(400,"invalid_json","Invalid JSON.")}
 }
-export function createApi({verify,origins=["https://leglerisaac.github.io"],clock=Date.now,ipLimit=120,userLimit=30}){
+export function createApi({verify,origins=["https://leglerisaac.github.io"],clock=Date.now,ipLimit=120,userLimit=30,localTestHtml=null}){
   const allowed=new Set(origins);
   const ipRate=limiter({limit:ipLimit,windowMs:60000,now:clock});
   const userRate=limiter({limit:userLimit,windowMs:60000,now:clock});
@@ -29,6 +29,7 @@ export function createApi({verify,origins=["https://leglerisaac.github.io"],cloc
     try{
       if(origin&&!allowed.has(origin))throw new HttpError(403,"origin","Origin not permitted.");
       if(origin)res.setHeader("Access-Control-Allow-Origin",origin);
+      if(localTestHtml&&req.url==="/local-test"&&req.method==="GET"&&req.headers.host==="localhost:8088"){res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":"frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});res.end(localTestHtml);return}
       if(req.url==="/health"&&req.method==="GET"){send(res,200,{status:"ok",phase:3,uploadsEnabled:false});return}
       if(!["/v1/session","/v1/upload-policy","/v1/submissions/preflight"].includes(req.url))throw new HttpError(404,"not_found","Unknown endpoint.");
       if(!ipRate(req.socket.remoteAddress||"unknown"))throw new HttpError(429,"rate_limit","Too many requests.");
