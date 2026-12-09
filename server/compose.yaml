@@ -8,6 +8,7 @@ services:
     environment:
       GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase-admin.json
       NODE_ENV: production
+      ENABLE_LOCAL_TEST: "1"
     volumes:
       - type: bind
         source: ${FIREBASE_CREDENTIAL_FILE:?Set an absolute credential file path}
