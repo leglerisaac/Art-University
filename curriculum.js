@@ -865,3 +865,13 @@ for(let ci=0;ci<courses.length;ci++){
   w.reading=focus+(w.supplementalResources.length?" Supplemental study: "+w.reading:"");
  }
 }
+
+// Targeted supplementary videos for reflected light, Islamic art and facial anatomy.
+Object.assign(resources,{
+ video_bounce:["Marco Bucci — Understanding Shadow Colors (Ambient Light Part 2)","https://www.youtube.com/watch?v=gwLQ0cDb4cE","Video lesson"],
+ video_pyxis:["Smarthistory — Khalaf, Pyxis","https://smarthistory.org/khalaf-pyxis/","Video lesson"],
+ video_eye:["Proko — How to Draw Eyes – Anatomy and Structure","https://www.proko.com/course-lesson/how-to-draw-eyes-anatomy-and-structure","Video lesson"]
+});
+for(const [ci,wi,key,focus] of [[2,8,"video_bounce","Observe how light bouncing from nearby surfaces affects shadow colors. Read about reflected light in Color and Light."],[5,4,"video_pyxis","Examine the ivory carving and its cultural context in Umayyad Spain. Explore related Islamic art in the Met timeline."],[4,8,"video_eye","Study the anatomy and placement of facial features, beginning with the eye. Use the portrait demonstration as a companion."]]){
+ const w=courses[ci].weeks[wi];w.videoResources=[key,...w.videoResources.filter(k=>k!==key)];w.resource=key;w.reading=focus;
+}
