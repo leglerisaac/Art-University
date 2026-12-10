@@ -142,3 +142,726 @@ const rawCourses=[
 ]]
 ];
 const courses=rawCourses.map(([id,title,category,level,icon,color,description,materials,refs,weeks])=>({id,title,category,level,icon,color,description,materials,refs,weeks:weeks.map(([title,lesson,resource,reading,task],i)=>({id:id.replace(" ","-")+"-w"+(i+1),title,lesson,resource,reading,task,number:i+1}))}));
+
+// Curated weekly viewing: direct watch links or individual instructor video pages.
+Object.assign(resources, {
+  "video_line": [
+    "Alphonso Dunn — Tips on varying line-weight | How to use Thick & Thin Lines",
+    "https://www.youtube.com/watch?v=Q7c330ATRts",
+    "Video lesson"
+  ],
+  "video_hatch": [
+    "Alphonso Dunn — Top 3 Cross Hatching Mistakes | Tips on how to avoid them",
+    "https://www.youtube.com/watch?v=G-279TvNv1A",
+    "Video lesson"
+  ],
+  "video_simple": [
+    "Alphonso Dunn — Urban Sketching Series Pt 5 | Tips on how to simplify what you see",
+    "https://www.youtube.com/watch?v=dF5Hgow1tPs",
+    "Video lesson"
+  ],
+  "video_emphasis": [
+    "Alphonso Dunn — Urban Sketching Series Pt 4 | Tips on how to create emphasis",
+    "https://www.youtube.com/watch?v=AXdaVHgyqKM",
+    "Video lesson"
+  ],
+  "video_frame": [
+    "Alphonso Dunn — Urban Sketching Series Pt 2 | 3 ways to frame your Scene",
+    "https://www.youtube.com/watch?v=9tvpLi1IVqY",
+    "Video lesson"
+  ],
+  "video_iris": [
+    "Alphonso Dunn — Watercolor | Pen & Ink Study e4 | Iris Flower",
+    "https://www.youtube.com/watch?v=F7iNGfEiU50",
+    "Video lesson"
+  ],
+  "video_primaries": [
+    "Alphonso Dunn — Watercolor Primaries | Red Blue Yellow vs Magenta Cyan Yellow",
+    "https://www.youtube.com/watch?v=CdWOcdg-pls",
+    "Video lesson"
+  ],
+  "video_palette": [
+    "Alphonso Dunn — Tips on How to Select Colors for a Basic Watercolor Palette",
+    "https://www.youtube.com/watch?v=x2mhX3IsPMw",
+    "Video lesson"
+  ],
+  "video_shape": [
+    "Proko — 7 Ways Simple Shapes Can Improve Your Drawings",
+    "https://www.proko.com/course-lesson/7-ways-simple-shapes-can-improve-your-drawings",
+    "Video lesson"
+  ],
+  "video_measure": [
+    "Proko — How to Draw Accurate Proportions",
+    "https://www.proko.com/course-lesson/how-to-draw-accurate-proportions",
+    "Video lesson"
+  ],
+  "video_shade": [
+    "Proko — Practical Guide to Realistic Shading",
+    "https://www.proko.com/course-lesson/practical-guide-to-realistic-shading",
+    "Video lesson"
+  ],
+  "video_shadow": [
+    "Proko — How to Shade a Drawing",
+    "https://www.proko.com/course-lesson/how-to-shade-a-drawing",
+    "Video lesson"
+  ],
+  "video_gesture": [
+    "Proko — How to Draw Gesture – Step by Step",
+    "https://www.youtube.com/watch?v=8j39NqwL7s4",
+    "Video lesson"
+  ],
+  "video_balance": [
+    "Love Life Drawing — 3 Easy Steps to Balanced Poses",
+    "https://www.youtube.com/watch?v=PLBhO-4YEww",
+    "Video lesson"
+  ],
+  "video_bean": [
+    "Proko — How to Simplify the Motion of the Torso – The Bean",
+    "https://www.proko.com/course-lesson/how-to-simplify-the-motion-of-the-torso-the-bean",
+    "Video lesson"
+  ],
+  "video_mannequin": [
+    "Proko — Mannequinization – Structure of the Human Body",
+    "https://www.proko.com/course-lesson/mannequinization-structure-of-the-human-body",
+    "Video lesson"
+  ],
+  "video_landmark": [
+    "Proko — Landmarks of the Human Body",
+    "https://www.proko.com/course-lesson/landmarks-of-the-human-body",
+    "Video lesson"
+  ],
+  "video_bones": [
+    "Proko — How to Draw Arm Bones – Anatomy for Artists",
+    "https://www.proko.com/course-lesson/how-to-draw-arm-bones-anatomy-for-artists",
+    "Video lesson"
+  ],
+  "video_head": [
+    "Proko — How to Draw the Head from Any Angle",
+    "https://www.proko.com/course-lesson/how-to-draw-the-head-from-any-angle",
+    "Video lesson"
+  ],
+  "video_harmony": [
+    "Marco Bucci — Colour Harmony – 10 Minutes To Better Painting – Episode 5",
+    "https://www.youtube.com/watch?v=4LhcNbFMkTw",
+    "Video lesson"
+  ],
+  "video_falloff": [
+    "Marco Bucci — Master This Color Transition In Your Paintings",
+    "https://www.youtube.com/watch?v=UnxLy71xuPk",
+    "Video lesson"
+  ],
+  "video_wetdry": [
+    "James Gurney — Watercolor: Wet and Dry",
+    "https://www.youtube.com/watch?v=dMlJ31Cl7sQ",
+    "Video lesson"
+  ],
+  "video_atmosphere": [
+    "James Gurney — Techniques for Mood and Atmosphere in Watercolor and Gouache",
+    "https://www.youtube.com/watch?v=o6U2ipuK8VY",
+    "Video lesson"
+  ],
+  "video_limited": [
+    "James Gurney — Painting a Hearse in a Limited Palette",
+    "https://gurneyjourney.blogspot.com/2015/10/painting-hearse-in-limited-palette.html",
+    "Video lesson"
+  ],
+  "video_charcoal": [
+    "The Virtual Instructor — Charcoal Drawing Techniques",
+    "https://thevirtualinstructor.com/charcoal.html",
+    "Video lesson"
+  ],
+  "video_pen": [
+    "The Virtual Instructor — Basic Pen and Ink Techniques",
+    "https://thevirtualinstructor.com/penandink.html",
+    "Video lesson"
+  ],
+  "video_perspective": [
+    "The Virtual Instructor — Two Point Perspective",
+    "https://thevirtualinstructor.com/twopointperspective.html",
+    "Video lesson"
+  ],
+  "video_space": [
+    "The Virtual Instructor — Cut Paper Image – Using Positive and Negative Space",
+    "https://thevirtualinstructor.com/cut-paper-positive-and-negative-space.html",
+    "Video lesson"
+  ],
+  "video_focal": [
+    "The Virtual Instructor — 5 Ways to Create a Focal Point in Artwork",
+    "https://thevirtualinstructor.com/how-to-create-focal-points.html",
+    "Video lesson"
+  ],
+  "video_movement": [
+    "The Virtual Instructor — Composition in Art Part 2 – Eye Movement",
+    "https://thevirtualinstructor.com/composition2.html",
+    "Video lesson"
+  ],
+  "video_wheel": [
+    "The Virtual Instructor — Color Theory – The Elements of Art",
+    "https://thevirtualinstructor.com/Color.html",
+    "Video lesson"
+  ],
+  "video_water": [
+    "The Virtual Instructor — 12 Watercolor Painting Tips",
+    "https://thevirtualinstructor.com/watercolor-painting-tips.html",
+    "Video lesson"
+  ],
+  "video_trees": [
+    "The Virtual Instructor — How to Paint Trees with Watercolor",
+    "https://thevirtualinstructor.com/how-to-paint-trees-watercolor.html",
+    "Video lesson"
+  ],
+  "video_dog": [
+    "The Virtual Instructor — Watercolor Lesson – How to Paint a Dog",
+    "https://thevirtualinstructor.com/watercolor-lesson-paint-dog.html",
+    "Video lesson"
+  ],
+  "video_octopus": [
+    "The Virtual Instructor — Line and Wash Lesson – Octopus",
+    "https://thevirtualinstructor.com/line-wash-pen-watercolor-octopus.html",
+    "Video lesson"
+  ],
+  "video_portrait": [
+    "The Virtual Instructor — Graphite Portrait – Step by Step",
+    "https://thevirtualinstructor.com/graphite-portrait.html",
+    "Video lesson"
+  ],
+  "video_mixed": [
+    "The Virtual Instructor — Mixed Media Drawing Lesson – Great White Shark",
+    "https://thevirtualinstructor.com/mixed-media-drawing-lesson-great-white-shark.html",
+    "Video lesson"
+  ],
+  "video_critique": [
+    "The Art Assignment — How to Critique",
+    "https://www.youtube.com/watch?v=9neybpOvjaQ",
+    "Video lesson"
+  ],
+  "video_abstract": [
+    "The Art Assignment — The Case for Abstraction",
+    "https://www.youtube.com/watch?v=96hl5J47c3k",
+    "Video lesson"
+  ],
+  "video_copy": [
+    "The Art Assignment — The Case for Copying",
+    "https://www.youtube.com/watch?v=6dIQW4DRrp8",
+    "Video lesson"
+  ],
+  "video_egypt": [
+    "Smarthistory — King Menkaure and queen",
+    "https://smarthistory.org/king-menkaure-mycerinus-and-queen/",
+    "Video lesson"
+  ],
+  "video_greek": [
+    "Smarthistory — Polykleitos, Doryphoros (Spear-Bearer)",
+    "https://smarthistory.org/polykleitos-doryphoros-spear-bearer/",
+    "Video lesson"
+  ],
+  "video_roman": [
+    "Smarthistory — Augustus of Primaporta",
+    "https://smarthistory.org/augustus-of-primaporta/",
+    "Video lesson"
+  ],
+  "video_maya": [
+    "Smarthistory — Chakalte’, Relief with Enthroned Ruler",
+    "https://smarthistory.org/chakalte-ruler/",
+    "Video lesson"
+  ],
+  "video_china": [
+    "Smarthistory — Gong Xian, Eight Views of Landscape",
+    "https://smarthistory.org/gong-xian-eight-views-of-landscape/",
+    "Video lesson"
+  ],
+  "video_byzantine": [
+    "Smarthistory — San Vitale and the Justinian and Theodora Mosaics",
+    "https://smarthistory.org/san-vitale",
+    "Video lesson"
+  ],
+  "video_renaissance": [
+    "Smarthistory — Leonardo, Last Supper",
+    "https://smarthistory.org/leonardo-last-supper/",
+    "Video lesson"
+  ],
+  "video_baroque": [
+    "Khan Academy / Smarthistory — Caravaggio, Calling of Saint Matthew",
+    "https://www.khanacademy.org/humanities/renaissance-reformation/baroque-art1/baroque-italy/v/caravaggios-calling-of-saint-matthew",
+    "Video lesson"
+  ],
+  "video_rococo": [
+    "Smarthistory — Jean-Honoré Fragonard, The Swing",
+    "https://smarthistory.org/jean-honore-fragonard-the-swing/",
+    "Video lesson"
+  ],
+  "video_romantic": [
+    "Smarthistory — Delacroix, Liberty Leading the People",
+    "https://smarthistory.org/delacroix-liberty-leading-the-people",
+    "Video lesson"
+  ],
+  "video_realist": [
+    "Smarthistory — Gustave Courbet, A Burial at Ornans",
+    "https://smarthistory.org/gustave-courbet-a-burial-at-ornans/",
+    "Video lesson"
+  ],
+  "video_monet": [
+    "Smarthistory — Claude Monet, The Gare Saint-Lazare",
+    "https://smarthistory.org/monet-the-gare-saint-lazare/",
+    "Video lesson"
+  ],
+  "video_vangogh": [
+    "Smarthistory — Vincent van Gogh, The Starry Night",
+    "https://smarthistory.org/van-gogh-the-starry-night/",
+    "Video lesson"
+  ],
+  "video_style": [
+    "Art Prof — How Do I Find My Art Style?",
+    "https://artprof.org/pro-development/how-do-i-find-my-art-style/",
+    "Video lesson"
+  ],
+  "video_refs": [
+    "Art Prof — How to Choose Reference Photos for Your Art",
+    "https://artprof.org/learn/fundamentals/how-to-choose-reference-photos-for-your-art/",
+    "Video lesson"
+  ],
+  "video_statement": [
+    "Art Prof — How to Write an Artist Statement",
+    "https://artprof.org/pro-development/business-selling/artist-business-track-week-1/",
+    "Video lesson"
+  ],
+  "video_photo": [
+    "Art Prof — How To Photograph Your 2D & 3D Art",
+    "https://artprof.org/learn/fundamentals/photography/how-to-photograph-your-2d-3d-art/",
+    "Video lesson"
+  ],
+  "video_portfolio": [
+    "Art Prof — Painting Portfolio Critique",
+    "https://artprof.org/pro-development/critiques/painting-portfolio-critique/",
+    "Video lesson"
+  ],
+  "video_mistakes": [
+    "Art Prof — Worst MFA Portfolio Mistakes",
+    "https://artprof.org/art-school/worst-mfa-portfolio-mistakes/",
+    "Video lesson"
+  ]
+});
+const weeklyVideoPlan=[
+  [
+    [
+      "line",
+      "Observe how thick and thin lines affect depth."
+    ],
+    [
+      "shape",
+      "Identify geometric simplifications; apply them to solid forms."
+    ],
+    [
+      "measure",
+      "Practice the comparative measuring methods."
+    ],
+    [
+      "shade",
+      "Study the value range and shading sequence."
+    ],
+    [
+      "shadow",
+      "Identify the light and shadow families."
+    ],
+    [
+      "hatch",
+      "Compare the direction and density of texture marks."
+    ],
+    [
+      "perspective",
+      "Apply the vanishing point construction."
+    ],
+    [
+      "simple",
+      "Block in the largest shapes before detail."
+    ],
+    [
+      "measure",
+      "Focus on the negative shapes section."
+    ],
+    [
+      "frame",
+      "Compare cropping and framing alternatives."
+    ],
+    [
+      "shade",
+      "Revisit the shading sequence during a sustained study."
+    ],
+    [
+      "critique",
+      "Use the critique framework to review your finished still life."
+    ]
+  ],
+  [
+    [
+      "shape",
+      "Observe how shape choices establish a design; review the other elements in your reading."
+    ],
+    [
+      "space",
+      "Study reversible figure-ground arrangements."
+    ],
+    [
+      "frame",
+      "Compare placement and visual weight in each framing option."
+    ],
+    [
+      "abstract",
+      "Look for repeated forms and intervals in the examples."
+    ],
+    [
+      "movement",
+      "Trace the paths that guide the eye."
+    ],
+    [
+      "harmony",
+      "Transfer the principle of harmony and variety to your collage."
+    ],
+    [
+      "focal",
+      "Compare different ways to establish emphasis."
+    ],
+    [
+      "frame",
+      "Practice the three framing approaches."
+    ],
+    [
+      "abstract",
+      "Identify how nonrepresentational choices convey mood."
+    ],
+    [
+      "rococo",
+      "Identify symbols and interpret their role in the painting."
+    ],
+    [
+      "critique",
+      "Distinguish observations from evaluations."
+    ],
+    [
+      "emphasis",
+      "Apply the demonstrated emphasis techniques to your final composition."
+    ]
+  ],
+  [
+    [
+      "wheel",
+      "Mix and label your own pigment wheel."
+    ],
+    [
+      "harmony",
+      "Compare complementary and analogous relationships."
+    ],
+    [
+      "falloff",
+      "Separate changes in value from changes in hue."
+    ],
+    [
+      "trees",
+      "Identify relative warm and cool color choices."
+    ],
+    [
+      "primaries",
+      "Compare the primary mixtures with your own pigments."
+    ],
+    [
+      "harmony",
+      "Observe how reduced chroma supports color harmony."
+    ],
+    [
+      "limited",
+      "Observe how a few pigments produce varied mixtures."
+    ],
+    [
+      "falloff",
+      "Track how light intensity changes color."
+    ],
+    [
+      "falloff",
+      "Pay attention to how illumination changes across a form; observe reflected light from life."
+    ],
+    [
+      "atmosphere",
+      "Observe contrast and color relationships at different depths."
+    ],
+    [
+      "palette",
+      "Select pigments for your four studies."
+    ],
+    [
+      "harmony",
+      "Revisit color relationships as you evaluate the final series."
+    ]
+  ],
+  [
+    [
+      "water",
+      "Note the materials and preparation tips."
+    ],
+    [
+      "wetdry",
+      "Observe brush load and changes in brushwork."
+    ],
+    [
+      "wetdry",
+      "Focus on wet passages before the dry-brush details."
+    ],
+    [
+      "wetdry",
+      "Focus on the dry passages and crisp marks."
+    ],
+    [
+      "water",
+      "Study the wash advice and compare your three tests."
+    ],
+    [
+      "dog",
+      "Observe how successive washes develop value."
+    ],
+    [
+      "wetdry",
+      "Observe the dry-brush texture technique."
+    ],
+    [
+      "water",
+      "Review water control; test lifting and masking separately using the assigned book."
+    ],
+    [
+      "atmosphere",
+      "Observe how large value and color masses establish the scene."
+    ],
+    [
+      "dog",
+      "Study the layered painting sequence; apply it to your own still life."
+    ],
+    [
+      "octopus",
+      "Observe the interaction of line and watercolor."
+    ],
+    [
+      "trees",
+      "Review the painting sequence and adapt it to your final subject."
+    ]
+  ],
+  [
+    [
+      "gesture",
+      "Follow the timed gesture demonstration."
+    ],
+    [
+      "balance",
+      "Locate the line of gravity in standing poses."
+    ],
+    [
+      "measure",
+      "Use comparative measurement on clothed figure references."
+    ],
+    [
+      "bean",
+      "Study the rib cage and pelvis tilt."
+    ],
+    [
+      "mannequin",
+      "Simplify limbs as interconnected volumes."
+    ],
+    [
+      "landmark",
+      "Locate visible bony reference points.",
+      "bones"
+    ],
+    [
+      "mannequin",
+      "Observe large anatomical masses; consult your anatomy references for individual muscles."
+    ],
+    [
+      "head",
+      "Construct the head from several angles."
+    ],
+    [
+      "portrait",
+      "Observe placement and shading of features."
+    ],
+    [
+      "portrait",
+      "Study value and edge control in a finished portrait."
+    ],
+    [
+      "gesture",
+      "Review gesture before the sustained figure project."
+    ],
+    [
+      "portrait",
+      "Compare your finished portrait process with the demonstration."
+    ]
+  ],
+  [
+    [
+      "egypt",
+      "Observe how description and historical context support interpretation."
+    ],
+    [
+      "greek",
+      "Compare Greek ideals with Roman political imagery.",
+      "roman"
+    ],
+    [
+      "china",
+      "Compare distinct cultural contexts rather than assuming common meanings.",
+      "maya"
+    ],
+    [
+      "byzantine",
+      "Analyze the mosaics and sacred setting."
+    ],
+    [
+      "byzantine",
+      "Compare the Byzantine treatment of ornament with the Islamic work in your supplemental reading."
+    ],
+    [
+      "renaissance",
+      "Diagram the perspective and composition."
+    ],
+    [
+      "baroque",
+      "Compare dramatic lighting with Rococo ornament.",
+      "rococo"
+    ],
+    [
+      "romantic",
+      "Compare Romanticism and Realism using visual evidence.",
+      "realist"
+    ],
+    [
+      "monet",
+      "Compare brushwork and color with Post-Impressionism.",
+      "vangogh"
+    ],
+    [
+      "abstract",
+      "Identify the development of abstraction."
+    ],
+    [
+      "copy",
+      "Consider originality and appropriation in contemporary visual culture."
+    ],
+    [
+      "critique",
+      "Use a structured critique alongside historical sources for your comparison."
+    ]
+  ],
+  [
+    [
+      "shade",
+      "Study layered graphite values."
+    ],
+    [
+      "charcoal",
+      "Practice charcoal application and lifting."
+    ],
+    [
+      "mixed",
+      "Identify how different drawing materials contribute to the result."
+    ],
+    [
+      "line",
+      "Use varied line weights to describe depth."
+    ],
+    [
+      "hatch",
+      "Practice consistent hatching and cross-hatching.",
+      "pen"
+    ],
+    [
+      "iris",
+      "Observe the structure and proportions of the flower."
+    ],
+    [
+      "iris",
+      "Focus on petal overlaps and ink marks."
+    ],
+    [
+      "atmosphere",
+      "Observe simplification and selective detail in a landscape."
+    ],
+    [
+      "mixed",
+      "Identify useful combinations of traditional media."
+    ],
+    [
+      "refs",
+      "Choose appropriate references for your narrative concept."
+    ],
+    [
+      "octopus",
+      "Adapt a consistent line-and-wash technique across the series."
+    ],
+    [
+      "portfolio",
+      "Assess the consistency of the finished illustration collection."
+    ]
+  ],
+  [
+    [
+      "style",
+      "Identify repeated artistic decisions and interests."
+    ],
+    [
+      "copy",
+      "Consider the distinction between learning and copying."
+    ],
+    [
+      "style",
+      "Use the discussion to identify ideas worth developing."
+    ],
+    [
+      "refs",
+      "Build a documented reference board."
+    ],
+    [
+      "rococo",
+      "Observe how recurring objects can carry symbolic meaning."
+    ],
+    [
+      "portfolio",
+      "Assess coherence and variety across multiple works."
+    ],
+    [
+      "style",
+      "Focus on experimentation and repeated practice."
+    ],
+    [
+      "limited",
+      "Observe the artist’s process and adapt it to your series."
+    ],
+    [
+      "critique",
+      "Translate critique into concrete revisions."
+    ],
+    [
+      "statement",
+      "Draft and revise a clear statement."
+    ],
+    [
+      "photo",
+      "Document your work accurately and consistently."
+    ],
+    [
+      "mistakes",
+      "Apply the portfolio selection and presentation advice."
+    ]
+  ]
+];
+// Preserve all published course, week and assignment IDs. Keep books as supplemental reading.
+const channelKeys=new Set(["proko","dunn","bucci","gurney","love","assignment"]);
+for(const key of channelKeys)resources[key][2]="Optional channel";
+for(let ci=0;ci<courses.length;ci++){
+ const course=courses[ci];
+ course.refs=course.refs.filter(k=>!channelKeys.has(k));
+ for(let wi=0;wi<course.weeks.length;wi++){
+  const w=course.weeks[wi], [primary,focus,...extra]=weeklyVideoPlan[ci][wi];
+  const previous=w.resource;
+  w.videoResources=[primary,...extra].map(k=>"video_"+k);
+  w.supplementalResources=resources[previous][2]==="Book"||!channelKeys.has(previous)&&["smart","khan","timeline","met","moma","ctrl","drawabox","open"].includes(previous)?[previous]:[];
+  w.resource=w.videoResources[0];
+  w.reading=focus+(w.supplementalResources.length?" Supplemental study: "+w.reading:"");
+ }
+}
