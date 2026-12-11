@@ -1486,3 +1486,15 @@ for(let ci=0;ci<courses.length;ci++){
   w.videoCoverage=coverage;
  }
 }
+
+// Extra anatomy coverage and a direct creator link for perspective.
+resources.video_onepoint[1]="https://www.youtube.com/watch?v=vJYBMr5MKoo";
+Object.assign(resources,{
+ video_pelvisangle:["Proko — How to Draw the Pelvis from Any Angle","https://www.proko.com/course-lesson/how-to-draw-the-pelvis-from-any-angle","Video lesson"],
+ video_legbones:["Proko — How to Draw Legs: Bone Anatomy for Artists","https://www.proko.com/course-lesson/how-to-draw-legs-bone-anatomy-for-artists","Video lesson"],
+ video_quads:["Proko — How to Draw Legs: The Quad Muscles","https://www.youtube.com/watch?v=BnTuNJp6-8E","Video lesson"],
+ video_abs:["Proko — How to Draw Abs: Form and Motion","https://www.proko.com/course-lesson/how-to-draw-abs-form-and-motion/","Video lesson"]
+});
+for(const [wi,keys] of [[3,["pelvisangle"]],[4,["legbones","quads"]],[5,["legbones","pelvisangle"]],[6,["quads","abs"]]]){
+ const w=courses[4].weeks[wi];w.videoResources.push(...keys.map(k=>"video_"+k));w.reflectionVideos=[...new Set([...w.videoResources,"video_artcrit"])];
+}
