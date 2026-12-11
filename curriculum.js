@@ -1498,3 +1498,16 @@ Object.assign(resources,{
 for(const [wi,keys] of [[3,["pelvisangle"]],[4,["legbones","quads"]],[5,["legbones","pelvisangle"]],[6,["quads","abs"]]]){
  const w=courses[4].weeks[wi];w.videoResources.push(...keys.map(k=>"video_"+k));w.reflectionVideos=[...new Set([...w.videoResources,"video_artcrit"])];
 }
+
+Object.assign(resources,{
+ video_textures:["Alphonso Dunn — Pen and Ink Drawing Tutorials: How to Create Realistic Textures","https://www.youtube.com/watch?v=smAJFoedfvE","Video lesson"],
+ video_mixchart:["Jackie Hernandez — How to Mix Any Color from a Limited Watercolor Palette","https://www.youtube.com/watch?v=sg0ynNwSd7o","Video lesson"],
+ video_ai:["The Art Assignment / Smarthistory — The Case for Ai Weiwei","https://smarthistory.org/case-for-ai-weiwei/","Video lesson"],
+ video_sunflower:["Tate / Smarthistory — Ai Weiwei, Sunflower Seeds","https://smarthistory.org/ai-weiwei-kui-hua-zi-sunflower-seeds/","Video lesson"],
+ video_mona:["Tate / Smarthistory — Mona Hatoum: Nothing Is a Finished Project","https://smarthistory.org/mona-hatoum-nothing-is-a-finished-project/","Video lesson"],
+ video_exhibit:["Art Prof — How to Start Exhibiting Your Art","https://artprof.org/pro-development/business-selling/how-to-start-exhibiting-your-art/","Video lesson"],
+ video_rembrandt:["Smarthistory — Rembrandt, Aristotle with a Bust of Homer","https://smarthistory.org/rembrandt-aristotle-homer/","Video lesson"]
+});
+for(const [ci,wi,keys] of [[0,0,["textures"]],[0,5,["textures"]],[2,0,["mixchart"]],[2,4,["mixchart"]],[2,5,["mixchart"]],[2,6,["mixchart"]],[5,10,["ai","sunflower"]],[5,11,["rembrandt"]],[6,4,["textures"]],[7,1,["ai"]],[7,7,["mona"]],[7,9,["exhibit"]]]){
+ const w=courses[ci].weeks[wi];w.videoResources.push(...keys.map(k=>"video_"+k));w.reflectionVideos=[...new Set([...w.videoResources,"video_artcrit"])];
+}
