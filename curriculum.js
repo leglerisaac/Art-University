@@ -875,3 +875,614 @@ Object.assign(resources,{
 for(const [ci,wi,key,focus] of [[2,8,"video_bounce","Observe how light bouncing from nearby surfaces affects shadow colors. Read about reflected light in Color and Light."],[5,4,"video_pyxis","Examine the ivory carving and its cultural context in Umayyad Spain. Explore related Islamic art in the Met timeline."],[4,8,"video_eye","Study the anatomy and placement of facial features, beginning with the eye. Use the portrait demonstration as a companion."]]){
  const w=courses[ci].weeks[wi];w.videoResources=[key,...w.videoResources.filter(k=>k!==key)];w.resource=key;w.reading=focus;
 }
+
+// Expanded assignment viewing sequences: concepts, techniques, application and critique.
+Object.assign(resources,{
+  "video_structure": [
+    "Proko — Structure Basics: Making Things Look 3D",
+    "https://www.proko.com/course-lesson/structure-basics-making-things-look-3d",
+    "Video lesson"
+  ],
+  "video_cylinders": [
+    "Proko — How to Draw Cylinders and Ellipses",
+    "https://www.proko.com/course-lesson/how-to-draw-cylinders-and-ellipses",
+    "Video lesson"
+  ],
+  "video_rib": [
+    "Proko — Anatomy of the Rib Cage",
+    "https://www.proko.com/course-lesson/anatomy-of-the-rib-cage",
+    "Video lesson"
+  ],
+  "video_pelvis": [
+    "Proko — How to Draw the Rib Cage (rib cage and pelvis construction)",
+    "https://www.proko.com/course-lesson/how-to-draw-the-rib-cage",
+    "Video lesson"
+  ],
+  "video_deltoid": [
+    "Proko — How to Draw Deltoids: Anatomy for Artists",
+    "https://www.proko.com/course-lesson/how-to-draw-deltoids-anatomy-for-artists",
+    "Video lesson"
+  ],
+  "video_nose": [
+    "Proko — How to Draw a Nose: Anatomy and Structure",
+    "https://www.youtube.com/watch?v=nWZZ3SFmDS8",
+    "Video lesson"
+  ],
+  "video_lips": [
+    "Proko — How to Draw Lips: Anatomy and Structure",
+    "https://www.youtube.com/watch?v=Xq3aHSuKRyg",
+    "Video lesson"
+  ],
+  "video_ears": [
+    "Proko — How to Draw Ears: Anatomy and Structure",
+    "https://www.youtube.com/watch?v=Yqgw_iMWwlw",
+    "Video lesson"
+  ],
+  "video_lipdemo": [
+    "Proko — How to Draw Lips: Step by Step",
+    "https://www.proko.com/course-lesson/how-to-draw-lips-step-by-step",
+    "Video lesson"
+  ],
+  "video_eardemo": [
+    "Proko — How to Draw Ears: Step by Step",
+    "https://www.proko.com/course-lesson/how-to-draw-ears-step-by-step",
+    "Video lesson"
+  ],
+  "video_temperature": [
+    "Marco Bucci — Learning Color Temperature Will Change How You Paint",
+    "https://www.youtube.com/watch?v=vdvOGfWYxqk",
+    "Video lesson"
+  ],
+  "video_hsv": [
+    "Marco Bucci — Color Theory Basics for Digital Painters",
+    "https://www.youtube.com/watch?v=P0P8iGs2jWI",
+    "Video lesson"
+  ],
+  "video_principles": [
+    "Judy’s Art Buzz Centre — Elements and Principles of Design",
+    "https://www.youtube.com/watch?v=RV55srVwWMM",
+    "Video lesson"
+  ],
+  "video_wash3": [
+    "3 Watercolor Washes Every Beginner Needs to Know: Flat, Graded & Variegated",
+    "https://www.youtube.com/watch?v=fWYJcNzRWXE",
+    "Video lesson"
+  ],
+  "video_spring": [
+    "Watercolor by Shibasaki — Why do pro watercolors glow? Flat washes and wet-in-wet",
+    "https://www.youtube.com/watch?v=VekRx2NrrXE",
+    "Video lesson"
+  ],
+  "video_mask": [
+    "The Mind of Watercolor — Masking Fluid Application",
+    "https://www.youtube.com/watch?v=MNhyXeKdIkY",
+    "Video lesson"
+  ],
+  "video_lift": [
+    "The Mind of Watercolor — Lifting Watercolor",
+    "https://www.youtube.com/watch?v=441zE7tETQs",
+    "Video lesson"
+  ],
+  "video_maskbob": [
+    "Watercolor with Bob — How to Use Masking in Watercolor",
+    "https://www.watercolorwithbob.com/course/?lesson=6.3",
+    "Video lesson"
+  ],
+  "video_glaze": [
+    "Watercolor Academy — Wet-on-Wet Glazing Watercolor Painting Technique",
+    "https://watercoloracademy.com/watercolor-lessons/wet-on-wet-glazing-watercolor-painting-technique",
+    "Video lesson"
+  ],
+  "video_onepoint": [
+    "The Virtual Instructor — One Point Perspective (full lesson)",
+    "https://www.classcentral.com/course/youtube-one-point-perspective-full-lesson-133581",
+    "Video lesson"
+  ],
+  "video_formal": [
+    "Smarthistory — How to Do Visual (Formal) Analysis",
+    "https://smarthistory.org/visual-analysis/",
+    "Video lesson"
+  ],
+  "video_ur": [
+    "Smarthistory — Standard of Ur and Other Objects from the Royal Graves",
+    "https://smarthistory.org/standard-of-ur-2/",
+    "Video lesson"
+  ],
+  "video_kells": [
+    "Smarthistory — The Book of Kells",
+    "https://smarthistory.org/the-astonishing-book-of-kells/",
+    "Video lesson"
+  ],
+  "video_mosque": [
+    "Smarthistory — Mimar Sinan, Rüstem Pasha Mosque, Istanbul",
+    "https://smarthistory.org/mimar-sinan-rustem-pasha-mosque-istanbul/",
+    "Video lesson"
+  ],
+  "video_geometry": [
+    "Smarthistory / TED-Ed — The Complex Geometry of Islamic Design",
+    "https://smarthistory.org/geometry-islamic-design/",
+    "Video lesson"
+  ],
+  "video_exchange": [
+    "Smarthistory — Sacred Geometry in a Mudéjar-Style Ceiling",
+    "https://smarthistory.org/mudejar-ceiling/",
+    "Video lesson"
+  ],
+  "video_cubism": [
+    "Smarthistory — Pablo Picasso and the New Language of Cubism",
+    "https://smarthistory.org/picasso-guitar/",
+    "Video lesson"
+  ],
+  "video_collage": [
+    "Smarthistory — Picasso, Still Life with Chair Caning",
+    "https://smarthistory.org/picasso-still-life-with-chair-caning/",
+    "Video lesson"
+  ],
+  "video_leger": [
+    "Smarthistory / MoMA — Fernand Léger, Contrast of Forms",
+    "https://smarthistory.org/fernand-leger-contrast-of-forms/",
+    "Video lesson"
+  ],
+  "video_paintpicasso": [
+    "Smarthistory / MoMA — How to Paint Like Pablo Picasso (Cubism)",
+    "https://smarthistory.org/how-to-paint-like-pablo-picasso-cubism/",
+    "Video lesson"
+  ],
+  "video_thumb": [
+    "Art Prof — Guide to Thumbnail Sketches",
+    "https://artprof.org/learn/tutorials-media/drawing/thumbnail-sketches/",
+    "Video lesson"
+  ],
+  "video_mindmap": [
+    "Art Prof — Brainstorming Track, Lesson 2: Mind Maps",
+    "https://artprof.org/learn/fundamentals/brainstorming/brainstorming-track-lesson-2/",
+    "Video lesson"
+  ],
+  "video_brain": [
+    "Art Prof — Brainstorming for Artists",
+    "https://artprof.org/learn/fundamentals/brainstorming/brainstorming/",
+    "Video lesson"
+  ],
+  "video_brainDemo": [
+    "Art Prof — Step by Step Brainstorming Demo",
+    "https://artprof.org/learn/fundamentals/step-by-step-brainstorming-demo/",
+    "Video lesson"
+  ],
+  "video_artcrit": [
+    "Art Prof — How to Critique Art",
+    "https://artprof.org/learn/fundamentals/critiques-how-to/how-to-critique-art/",
+    "Video lesson"
+  ],
+  "video_narrative": [
+    "Art Prof — Personal Narratives Track: Remembered Place",
+    "https://artprof.org/learn/tutorials-topic/illustration/personal-narratives-track-lesson-3/",
+    "Video lesson"
+  ],
+  "video_inkstory": [
+    "Art Prof — Pen & Ink Wash Illustration",
+    "https://artprof.org/learn/pen-ink-wash-illustration/",
+    "Video lesson"
+  ],
+  "video_statementGuide": [
+    "Art Prof — Guide to Artist Statements",
+    "https://artprof.org/pro-development/how-to-write-an-artist-statement/",
+    "Video lesson"
+  ],
+  "video_statementTips": [
+    "Art Prof — MFA Portfolios Track: Statements",
+    "https://artprof.org/art-school/mfa-programs-art-school/mfa-portfolios-track-lesson-2/",
+    "Video lesson"
+  ]
+});
+const assignmentViewingPlan=[
+  [
+    [
+      "line pen hatch",
+      "Pressure and contour; thick/thin lines; hatching, cross-hatching and stippling. Apply line variation to a small still life."
+    ],
+    [
+      "shape structure cylinders simple",
+      "Simplify silhouettes into solid boxes, spheres, cones and cylinders; combine volumes and show cross-contours."
+    ],
+    [
+      "measure shape simple",
+      "Compare height and width, measure angles and alignments, and correct the overall block-in."
+    ],
+    [
+      "shade shadow structure",
+      "Build a value scale; map light and shadow on the cube, cylinder and sphere; transition from broad values to details."
+    ],
+    [
+      "shadow shade bounce structure",
+      "Distinguish light, core shadow, reflected light and cast shadow; apply the same illumination to three forms."
+    ],
+    [
+      "hatch pen shade falloff",
+      "Vary mark density and direction, hard/soft edges and tonal transitions; observe each material’s distinctive reflections."
+    ],
+    [
+      "onepoint perspective structure cylinders",
+      "Horizon and vanishing points; one-point room construction; two-point boxes and buildings; volumes in perspective."
+    ],
+    [
+      "simple shape structure cylinders",
+      "Overall envelope, construction lines, ellipses, planes, overlaps and selective detail."
+    ],
+    [
+      "space measure shape simple",
+      "Recognize negative shapes, check their proportions, and compare figure-ground with contour drawing."
+    ],
+    [
+      "frame focal thumb movement",
+      "Arrange objects, explore thumbnail crops, establish focal points and direct visual flow."
+    ],
+    [
+      "measure shade simple thumb",
+      "Measure the whole subject, build values, refine details and plan two final-project thumbnails."
+    ],
+    [
+      "frame thumb measure shade shadow artcrit",
+      "Compose and plan; verify perspective and proportions; render light and edges; compare the finished still life with Week 1."
+    ]
+  ],
+  [
+    [
+      "principles shape structure wheel pen shade space",
+      "Study line, shape, form, space, texture, value and color; use one element as the focus of each study."
+    ],
+    [
+      "space shape collage principles",
+      "Explore figure-ground, silhouette, reversible black-and-white shapes and cut-paper composition."
+    ],
+    [
+      "principles frame focal thumb",
+      "Compare symmetrical, asymmetrical and radial balance; use framing, scale and thumbnails to adjust visual weight."
+    ],
+    [
+      "principles abstract geometry movement",
+      "Explore repetition, rhythm, interval, directional changes and geometric pattern."
+    ],
+    [
+      "movement principles frame thumb",
+      "Trace implied paths, repeated directional marks, leading lines and changes in cropping."
+    ],
+    [
+      "principles collage harmony thumb",
+      "Establish a recurring shape language; introduce differences in scale, color and texture; plan the collage."
+    ],
+    [
+      "focal emphasis principles thumb",
+      "Test contrast, placement, scale and isolation; change the focal point in each thumbnail."
+    ],
+    [
+      "frame thumb movement focal",
+      "Compare centered, off-center, close and distant views; check visual flow and emphasis at each crop."
+    ],
+    [
+      "abstract harmony temperature leger",
+      "Use abstract forms, color temperature, texture, value and contrast to communicate emotion."
+    ],
+    [
+      "rococo formal narrative brain",
+      "Analyze visual symbols in historical and personal contexts; invent three meaningful motifs."
+    ],
+    [
+      "formal artcrit principles thumb",
+      "Describe and interpret a historical artwork; use design principles to create six varied thumbnails."
+    ],
+    [
+      "thumb principles emphasis movement artcrit",
+      "Choose the strongest thumbnail, refine balance and visual hierarchy, then critique the completed design."
+    ]
+  ],
+  [
+    [
+      "wheel primaries hsv palette",
+      "Identify hue, value and saturation; mix primary, secondary and tertiary colors using real pigments."
+    ],
+    [
+      "harmony wheel hsv temperature",
+      "Identify complementary and analogous relationships; compare contrast, saturation and harmony."
+    ],
+    [
+      "hsv shade harmony falloff",
+      "Separate hue from value; map a monochrome value structure and match it with color mixtures."
+    ],
+    [
+      "temperature hsv harmony trees",
+      "Study relative warm and cool colors, saturation and light; construct two contrasting palettes."
+    ],
+    [
+      "primaries palette wheel hsv",
+      "Choose pigments, test pairwise mixtures, label ratios and distinguish pigment mixing from screen color."
+    ],
+    [
+      "hsv harmony temperature primaries",
+      "Reduce chroma through opposing pigment mixtures and compare neutral scales at similar values."
+    ],
+    [
+      "palette limited primaries harmony",
+      "Choose three pigments, test mixtures and apply a restricted palette to a still life."
+    ],
+    [
+      "falloff bounce temperature hsv",
+      "Observe local color, illumination, shadow color, warm/cool shifts and compare daylight with indoor light."
+    ],
+    [
+      "bounce falloff shadow temperature",
+      "Identify direct light versus reflected color, shadow-family values and the influence of a nearby colored surface."
+    ],
+    [
+      "atmosphere spring trees temperature",
+      "Use value, saturation, edge softness and color intensity to distinguish foreground, middle ground and distance."
+    ],
+    [
+      "palette harmony temperature thumb",
+      "Plan four color arrangements for one subject; compare mood, value hierarchy and palette constraints."
+    ],
+    [
+      "thumb harmony hsv temperature artcrit",
+      "Plan a repeated composition, vary hue and temperature deliberately, preserve values and critique all four results."
+    ]
+  ],
+  [
+    [
+      "water palette primaries wash3",
+      "Compare paper, brushes, water-to-pigment ratios and pigment behavior; label test samples."
+    ],
+    [
+      "wetdry water wash3 spring",
+      "Control pressure, brush load and direction; compare tapered lines, large washes and crisp shapes."
+    ],
+    [
+      "wetdry spring wash3 atmosphere",
+      "Compare dampness and wash timing; observe wet-in-wet diffusion, sky gradients and blooms."
+    ],
+    [
+      "wetdry iris octopus water",
+      "Use dry paper for controlled contours and details; study leaves, line-and-wash edges and precise shapes."
+    ],
+    [
+      "wash3 spring water wetdry",
+      "Practice flat, graded and variegated washes; control the bead, moisture and transitions."
+    ],
+    [
+      "glaze dog wash3 spring",
+      "Compare transparent layers, drying intervals and value changes; test pigment combinations on scrap paper."
+    ],
+    [
+      "wetdry spring trees iris",
+      "Practice dry brush, broken marks, stippling, splattering, blooms and selective texture."
+    ],
+    [
+      "lift mask maskbob water",
+      "Lift pigment safely, reserve white with masking, test different papers and avoid damage."
+    ],
+    [
+      "thumb frame atmosphere harmony",
+      "Plan value masses, crop the scene, reserve highlights and compare two color studies."
+    ],
+    [
+      "limited dog wash3 glaze",
+      "Plan a restricted palette and build a still life from light to dark; observe edges and glazing."
+    ],
+    [
+      "octopus iris pen inkstory",
+      "Test waterproof ink and paper compatibility; combine controlled line, wash and texture."
+    ],
+    [
+      "thumb trees spring glaze artcrit",
+      "Plan thumbnails, palette and highlights; develop transparent layers and finish with a process critique."
+    ]
+  ],
+  [
+    [
+      "gesture balance bean",
+      "Identify action, weight and simplified torso movement; practice short timed sketches."
+    ],
+    [
+      "balance gesture mannequin bean",
+      "Locate the center of gravity and supporting foot; simplify masses and show the line of action."
+    ],
+    [
+      "measure landmark mannequin structure",
+      "Measure actual figure proportions, locate bony landmarks and construct the clothed figure from volumes."
+    ],
+    [
+      "bean rib pelvis mannequin",
+      "Understand rib cage and pelvis structure, tilt, twist, connections and simplified volume combinations."
+    ],
+    [
+      "mannequin cylinders bones deltoid",
+      "Construct limb cylinders, joints, overlaps and shoulder anatomy; compare foreshortened views."
+    ],
+    [
+      "landmark bones rib pelvis",
+      "Locate major skeletal landmarks in torso, pelvis and arms; annotate their relationships."
+    ],
+    [
+      "deltoid mannequin gesture rib",
+      "Connect muscle masses to skeleton and motion; observe how shoulder and torso anatomy affect silhouette."
+    ],
+    [
+      "head structure measure portrait",
+      "Simplify cranium and jaw, rotate facial planes, measure feature placement and compare angles."
+    ],
+    [
+      "eye nose lips ears lipdemo eardemo portrait",
+      "Study each of the four facial features, their planes and placement, and shaded forms from different views."
+    ],
+    [
+      "portrait shade head thumb",
+      "Plan expressive thumbnails; map facial planes, value relationships and edge control for the self-portrait."
+    ],
+    [
+      "gesture mannequin portrait shade thumb",
+      "Plan pose and lighting; integrate figure construction, measured facial proportions and rendering."
+    ],
+    [
+      "head measure portrait shade artcrit",
+      "Check likeness and individual proportions, model facial planes, control values and critique the finished portfolio."
+    ]
+  ],
+  [
+    [
+      "formal egypt ur",
+      "Learn description, formal analysis, interpretation and historical context; compare Egyptian and Mesopotamian examples."
+    ],
+    [
+      "greek roman formal",
+      "Compare idealized Greek sculpture with Roman portraiture, including proportion, pose, materials and political context."
+    ],
+    [
+      "china maya formal",
+      "Compare Chinese landscape traditions and Maya courtly relief using evidence specific to each culture."
+    ],
+    [
+      "byzantine kells formal",
+      "Compare Byzantine mosaic and medieval illuminated manuscript: technique, material, iconography and religious function."
+    ],
+    [
+      "pyxis mosque geometry exchange",
+      "Study ivory, tile, geometric design and cross-cultural exchange; trace how materials and motifs travel."
+    ],
+    [
+      "renaissance formal onepoint",
+      "Analyze Renaissance perspective, humanism and composition; use the formal analysis method to compare a second work."
+    ],
+    [
+      "baroque rococo formal",
+      "Compare theatrical lighting, movement and ornament with the visual conventions and patronage of Rococo painting."
+    ],
+    [
+      "romantic realist formal",
+      "Compare political and emotional themes, ordinary life and formal differences between the two movements."
+    ],
+    [
+      "monet vangogh formal harmony",
+      "Compare Impressionist and Post-Impressionist brushwork, color, composition and modern subject matter."
+    ],
+    [
+      "cubism leger abstract paintpicasso",
+      "Compare Cubism and abstract art; identify differences in representation, form and historical context."
+    ],
+    [
+      "copy narrative formal collage",
+      "Analyze contemporary approaches to originality, identity and representation; use historical works for comparison."
+    ],
+    [
+      "formal egypt renaissance cubism artcrit",
+      "Use visual evidence, compare artists from distinct periods, organize the written argument and critique the inspired work."
+    ]
+  ],
+  [
+    [
+      "shade shadow simple measure",
+      "Block in the natural object, check proportions, develop layered graphite and selective edges."
+    ],
+    [
+      "charcoal shade shadow falloff",
+      "Develop broad tonal masses, lifted lights and controlled edges; compare two charcoal treatments."
+    ],
+    [
+      "charcoal shade mixed shadow",
+      "Compare graphite and charcoal handling, adhesion, paper texture, value range and mixed-media methods."
+    ],
+    [
+      "line pen simple iris",
+      "Practice thick and thin marks, contours and the use of line to describe natural form."
+    ],
+    [
+      "hatch pen line iris",
+      "Control spacing, mark direction, cross-hatching, stippling and texture in a small ink illustration."
+    ],
+    [
+      "iris shape measure simple",
+      "Observe plant geometry, measure growth patterns and compare angles; label features from life."
+    ],
+    [
+      "iris pen shade measure",
+      "Construct leaf and flower proportions, veins, petal overlaps and graphite-to-ink texture transitions."
+    ],
+    [
+      "atmosphere trees spring thumb",
+      "Simplify landscape values, plan four thumbnails, and selectively render natural textures."
+    ],
+    [
+      "mixed octopus iris pen",
+      "Test compatibility of graphite, charcoal, ink and watercolor; compare the four media samples."
+    ],
+    [
+      "brainDemo inkstory narrative thumb refs",
+      "Gather references, build a narrative through objects and composition, and develop three alternative thumbnails."
+    ],
+    [
+      "thumb inkstory octopus harmony portfolio",
+      "Set consistent subject, palette and marks; plan three related illustrations and begin production."
+    ],
+    [
+      "portfolio statementGuide artcrit photo",
+      "Refine visual coherence, complete all pieces, document the work and write a short series statement."
+    ]
+  ],
+  [
+    [
+      "style artcrit brain",
+      "Review earlier works, identify recurring interests and choices, and turn critique into artistic goals."
+    ],
+    [
+      "copy formal refs inkstory",
+      "Analyze an artist’s techniques and decisions; gather ethical references and make a clearly labeled study."
+    ],
+    [
+      "brain mindmap brainDemo thumb",
+      "Generate concepts through word association, mind maps and thumbnails; narrow to three viable ideas."
+    ],
+    [
+      "refs brainDemo thumb mindmap",
+      "Collect and credit visual references, organize the board, and produce six alternate compositions."
+    ],
+    [
+      "narrative inkstory rococo formal",
+      "Connect symbolic objects, context, personal meaning and visual storytelling; plan original imagery."
+    ],
+    [
+      "portfolio thumb harmony statementGuide",
+      "Define the common theme and constraints of a collection; plan six to eight pieces with variety."
+    ],
+    [
+      "brainDemo thumb inkstory artcrit",
+      "Move from thumbnails into production, record iterations, and assess progress without abandoning the central concept."
+    ],
+    [
+      "limited inkstory portfolio artcrit",
+      "Develop more work in parallel, review the collection as a whole and revise earlier pieces."
+    ],
+    [
+      "artcrit critique formal portfolio",
+      "Describe, analyze, interpret and evaluate the series; identify and carry out two concrete revisions."
+    ],
+    [
+      "statement statementGuide statementTips artcrit",
+      "Write about ideas, methods and intention; distinguish artist statement from a factual biography; edit for clarity."
+    ],
+    [
+      "photo portfolio mistakes statementGuide",
+      "Photograph or scan work, choose and sequence pieces, record title, medium, dimensions and date."
+    ],
+    [
+      "portfolio mistakes photo statementGuide artcrit",
+      "Select and document six to eight pieces, finalize the statement, assemble the presentation and identify next learning goals."
+    ]
+  ]
+];
+for(let ci=0;ci<courses.length;ci++){
+ const c=courses[ci];
+ for(let wi=0;wi<c.weeks.length;wi++){
+  const w=c.weeks[wi],[keys,coverage]=assignmentViewingPlan[ci][wi];
+  w.videoResources=keys.split(" ").map(k=>"video_"+k);
+  w.reflectionVideos=[...new Set([...w.videoResources,"video_artcrit"])];
+  w.resource=w.videoResources[0];
+  w.videoCoverage=coverage;
+ }
+}
