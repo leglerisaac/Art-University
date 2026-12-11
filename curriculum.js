@@ -1511,3 +1511,303 @@ Object.assign(resources,{
 for(const [ci,wi,keys] of [[0,0,["textures"]],[0,5,["textures"]],[2,0,["mixchart"]],[2,4,["mixchart"]],[2,5,["mixchart"]],[2,6,["mixchart"]],[5,10,["ai","sunflower"]],[5,11,["rembrandt"]],[6,4,["textures"]],[7,1,["ai"]],[7,7,["mona"]],[7,9,["exhibit"]]]){
  const w=courses[ci].weeks[wi];w.videoResources.push(...keys.map(k=>"video_"+k));w.reflectionVideos=[...new Set([...w.videoResources,"video_artcrit"])];
 }
+
+// Guided studio instructions: steps, deliverables, self-check and reflection prompt.
+const guidedAssignmentsPart1=[
+  [
+    [
+      "Choose three simple objects, such as a mug, key and fruit. Use graphite or ink on two sheets.|Make a pressure ladder from faint to dark; try slow, fast, straight and curved lines.|Draw each object from observation without shading. Use light searching lines, then reinforce selected contours.|Make five labeled texture swatches using parallel hatching, cross-hatching and stippling. Arrange the objects and finish a small drawing with light, medium and heavy lines.",
+      "Pressure and texture sheets; three contour studies; one finished still life.",
+      "Can the viewer tell which objects overlap? Are the textures distinct without relying on outlines?",
+      "Where did changing line weight make depth or emphasis clearer?"
+    ],
+    [
+      "Gather ten household objects with recognizable geometric forms.|Draw at least one sphere, cube, cylinder and cone, including hidden construction lines and center axes.|Reduce each object to two or more simple solids; sketch the volumes before adding its contour.|Check ellipses, orientation and overlaps; lightly correct the construction without erasing all evidence of it.",
+      "Four basic forms and ten constructed objects.",
+      "Do the forms look solid rather than flat? Do ellipses and axes agree?",
+      "Which object was hardest to simplify, and why?"
+    ],
+    [
+      "Arrange three objects at different heights and keep your viewing position fixed.|Choose one object's height as a measuring unit. Compare all other heights, widths and gaps to that unit.|Block in the outer envelope; check slopes and alignments with a pencil held at arm's length.|Refine contours only after checking three relationships. Mark or note the corrections on the study.",
+      "One measured still life with three recorded checks or corrections.",
+      "Are the sizes and placements consistent with your view?",
+      "Which measurement exposed the biggest error?"
+    ],
+    [
+      "Draw nine equal boxes and shade from untouched paper to your darkest usable graphite.|Place a cube, cylinder and sphere under one lamp, or use clear reference images.|Outline each form lightly, identify the light and shadow masses, and build values in layers.|Compare transitions: flat planes on the cube, gradual turns on the curved forms. Keep highlights clean.",
+      "Nine-step labeled scale and three shaded forms.",
+      "Are the steps distinguishable? Do the forms read in grayscale at arm's length?",
+      "Which value transition was hardest to control?"
+    ],
+    [
+      "Set up three simple forms under one lamp and turn off competing lights where practical.|Sketch each form and its cast shadow. Mark the direction of the light.|Group the shadow values before adding halftones, core shadow and reflected light.|Add labels with arrows for direct light, core shadow, reflected light and cast shadow; compare them with the setup.",
+      "Three studies with lighting labels.",
+      "Do cast shadows follow one light direction? Is reflected light still part of the shadow family?",
+      "What changed when you grouped shadows before shading?"
+    ],
+    [
+      "Gather safe samples or clear photos of glass, wood, fabric, metal and a natural object.|Make five small drawings with a common light direction. Identify each material's brightest and darkest areas.|Use mark direction to suggest grain or folds, and vary hard, soft and lost edges to describe reflections and form.|Compare the five studies; adjust only the marks necessary to distinguish materials.",
+      "Five labeled surface studies.",
+      "Can each material be recognized without its label? Do edge changes support its form?",
+      "Which edge or mark best described a material?"
+    ],
+    [
+      "Draw a horizon line and one vanishing point. Use a ruler to construct a room with a door, window and furniture.|On a second sheet place two vanishing points far apart. Draw boxes or simple buildings at different heights and distances.|Keep verticals vertical and align receding parallel edges to the correct vanishing point.|Leave some construction lines visible and check both drawings before adding details.",
+      "One one-point interior and one two-point box/building study.",
+      "Are receding edges consistent? Do objects share the same eye level?",
+      "Which perspective error did your construction lines reveal?"
+    ],
+    [
+      "Choose a complex object such as a shoe, chair or mechanical tool.|Make two quick silhouettes to determine the outer envelope and orientation.|Build the object from overlapping solids, adding axes, cross-contours and major plane changes.|Refine the visible contour without concealing the underlying construction. Compare with the reference.",
+      "One developed construction drawing plus two preliminary silhouettes.",
+      "Do overlaps and axes make the object understandable in three dimensions?",
+      "Which simplified form helped you understand the object?"
+    ],
+    [
+      "Choose a chair or plant with clear gaps between parts.|Frame the subject and draw only the surrounding negative shapes first. Compare their widths and angles.|On another sheet draw the same view using ordinary object contours.|Compare proportions, gaps and silhouettes, and annotate two differences between the methods.",
+      "Two drawings of the same subject with comparison notes.",
+      "Are the spaces between parts convincing? Is the silhouette accurate?",
+      "How did drawing empty space change your observation?"
+    ],
+    [
+      "Arrange three to five objects in three distinct still-life layouts.|Sketch two small thumbnails per layout, changing viewpoint or crop. Use only three values.|Identify the focal point, largest value mass and direction of movement in each thumbnail.|Select one of the six and write two reasons for choosing it over the others.",
+      "Six thumbnails labeled by arrangement, with one selected.",
+      "Is there a clear hierarchy? Are distracting tangencies and awkward gaps minimized?",
+      "What compositional change improved the strongest thumbnail?"
+    ],
+    [
+      "Choose a moderately complex object or still life and work from one fixed viewpoint.|Block in the whole drawing and check measurements before developing values.|Build the largest light and dark masses, then refine a few edges and details. Take a short break to compare the whole.|Make two additional quick sketches exploring the subject or layout for next week's final.",
+      "One sustained drawing and two final-project sketches.",
+      "Does the drawing remain coherent from a distance? Are details subordinate to the whole?",
+      "Where did stepping back help you correct the drawing?"
+    ],
+    [
+      "Review the earlier thumbnails and choose a still-life arrangement with one clear light source.|Block in proportion and perspective, then establish the large value groups before details.|Refine edge quality, textures and line weight around the focal point. Photograph or save your preliminary work.|Compare the final with Week 1 and write a 150-word critique naming specific improvements and remaining challenges.",
+      "Finished still life, saved thumbnails and a 150-word comparison.",
+      "Are proportion, perspective, lighting and composition working together?",
+      "Which technique improved most since Week 1, and what will you practice next?"
+    ]
+  ],
+  [
+    [
+      "Divide a sheet into seven equal rectangles and label them line, shape, form, space, texture, value and color.|Create a small abstract or representational study in each rectangle, deliberately emphasizing the named element.|Keep other elements simple so the intended focus is apparent. Compare the seven results side by side.",
+      "Seven labeled studies.",
+      "Can each study's dominant element be identified?",
+      "Which element communicated your idea most effectively?"
+    ],
+    [
+      "Cut several simple shapes from black and white paper.|Create four small layouts using different ratios of figure to ground; vary spacing and overlap.|Reverse black and white in each layout, either by cutting a matching arrangement or drawing the reversal.|Compare the results and identify one ambiguous figure-ground relationship.",
+      "Four arrangements and their reversals.",
+      "Are positive and negative shapes both intentional?",
+      "Which reversal changed the image most?"
+    ],
+    [
+      "Make three equal composition frames.|Create one symmetrical layout, one asymmetrical layout balanced by visual weight, and one radial layout around a center.|Use similar shapes throughout so the balance principle is the main variable; adjust size, placement and contrast.",
+      "Three labeled compositions.",
+      "Does each layout demonstrate its intended kind of balance?",
+      "What made the asymmetrical arrangement feel balanced?"
+    ],
+    [
+      "Choose a simple repeated motif such as a leaf, circle or angular shape.|Make a regular pattern first, then vary the spacing, size or direction in a planned sequence.|Develop the variation into one finished pattern, using a consistent motif and a readable rhythm.",
+      "One regular trial and one developed pattern.",
+      "Is repetition clear without becoming monotonous?",
+      "Where does the rhythm change, and how does that affect the viewer?"
+    ],
+    [
+      "Choose a theme and draw two equal frames.|Plan one composition with a sweeping path and one with a zigzag, circular or other contrasting path.|Use directional shapes, repeated marks and contrast to guide the eye; trace each intended path with a small diagram.",
+      "Two compositions with visual-flow diagrams.",
+      "Does each composition guide the eye in a different way?",
+      "Where did your eye actually move compared with your plan?"
+    ],
+    [
+      "Select a small collection of paper colors, textures and repeated shapes.|Make a collage with one unifying feature, such as a restricted palette or repeated motif.|Introduce deliberate variations in scale, orientation and texture without losing the shared visual language.|Rearrange pieces before gluing; choose the most coherent arrangement.",
+      "One completed collage.",
+      "Does the image feel unified while still offering visual interest?",
+      "Which variation improved the composition without breaking unity?"
+    ],
+    [
+      "Choose one subject and sketch it in three identical frames.|Change the focal point in each version using scale, value contrast, isolation or placement.|Keep supporting elements quieter and circle the intended focal point on a separate planning sketch.",
+      "Three thumbnails with different focal points.",
+      "Does the eye go first to a different area in each thumbnail?",
+      "Which method created the clearest emphasis?"
+    ],
+    [
+      "Choose one still life or reference image and draw six small frames.|Explore a close crop, a distant crop, a centered crop, an off-center crop and two additional alternatives.|Compare the negative spaces, edges cut by the frame, and focal points. Select the most effective crop.",
+      "Six cropping studies and one preferred version.",
+      "Do the crops change the feeling or meaning of the subject?",
+      "Which crop created the most compelling visual tension?"
+    ],
+    [
+      "Choose one emotion and list three visual qualities that might convey it.|Make three quick experiments using nonrepresentational shapes, textures and value or color relationships.|Develop the strongest experiment into a finished abstract image without using literal symbols or words.",
+      "Three experiments and one finished abstract image.",
+      "Do color, texture and shape reinforce the intended mood?",
+      "Which visual decision communicated the emotion most strongly?"
+    ],
+    [
+      "Choose three symbols connected to your own experience and note what each means to you.|Sketch alternative ways to combine them, considering scale, placement and visual relationships.|Create a finished image incorporating all three. Write a brief explanation of each symbol and its role.",
+      "One symbolic artwork and three short explanations.",
+      "Are the symbols integrated into the composition rather than merely placed together?",
+      "How did context alter the meaning of one symbol?"
+    ],
+    [
+      "Select a historical artwork from an assigned resource and record artist, title, date and source.|Describe what you see, analyze its formal organization, interpret its meaning and evaluate its effectiveness separately.|Create six original thumbnails inspired by its design, each emphasizing a different principle; label the principles.",
+      "One written analysis and six labeled thumbnails.",
+      "Does the analysis cite visual evidence? Are the thumbnails distinct?",
+      "Which principle from the original was most useful in your own designs?"
+    ],
+    [
+      "Review Week 11's thumbnails and choose the strongest; note why it works.|Develop a larger version using an appropriate medium. Establish balance, focal point and unity before refining details.|Compare the final with the thumbnail, revise weak areas, and write a short critique of your choices.",
+      "Six original thumbnails, one finished design and written critique.",
+      "Is the design deliberate, readable and coherent?",
+      "Which revision most improved the final design?"
+    ]
+  ],
+  [
+    [
+      "Draw a circle divided into twelve equal segments and choose three primary pigments.|Mix secondary colors from two primaries, then mix neighboring primary and secondary colors for the six intermediate hues.|Paint and label every segment. Note pigment names and any unexpectedly dull mixtures.",
+      "One labeled twelve-hue pigment wheel.",
+      "Are the primary, secondary and tertiary mixtures in the correct sequence?",
+      "Which pigment mixture behaved differently than expected?"
+    ],
+    [
+      "Choose a simple subject and make two identical small sketches.|Select two opposite hues for a complementary palette; mix variations in value and saturation.|Choose neighboring hues for an analogous palette and paint the second study with the same composition.|Compare harmony, contrast and focal point without changing the underlying drawing.",
+      "Two labeled color studies.",
+      "Is each palette recognizably complementary or analogous?",
+      "How did the palette change the mood of the same subject?"
+    ],
+    [
+      "Choose a simple object under clear lighting and sketch it twice.|Paint the first study using only a neutral value range; separate light and shadow masses.|Mix colors for the second study to match the original lightness values as closely as possible.|Compare both in grayscale or by squinting and adjust any value mismatch.",
+      "One monochrome study and one matching color study.",
+      "Does the value structure remain readable even when hue changes?",
+      "Which colors were most difficult to match in value?"
+    ],
+    [
+      "Sketch one object twice using the same lighting and composition.|Build a predominantly warm palette for the first and a predominantly cool palette for the second.|Include a few contrasting temperature accents and keep values comparable.|Label the pigments and compare the emotional and spatial effects.",
+      "Two labeled temperature studies.",
+      "Is temperature dominance clear without sacrificing form?",
+      "Which warm/cool contrast made the biggest difference?"
+    ],
+    [
+      "List the main pigments in your palette and label the same pigments across the top and left side of a grid.|Fill the diagonal with unmixed pigment and the other cells with two-pigment mixtures; vary ratio on opposite sides if useful.|Use consistent water or white-paint amounts, and label pigment names and approximate ratios.|Identify mixtures you would use for bright colors, earth tones and neutrals.",
+      "One complete labeled mixing chart.",
+      "Are mixtures systematic and easy to reproduce?",
+      "Which two pigments produced your most useful unexpected mixture?"
+    ],
+    [
+      "Choose three complementary pigment pairs, such as red/green, blue/orange and yellow/violet.|For each pair begin with a saturated color and add small amounts of its opposite in a sequence of swatches.|Adjust water or white to compare chroma at similar lightness; avoid relying on black.|Label the pair and ratios; select the closest neutral in each scale.",
+      "Three labeled saturation-to-neutral scales.",
+      "Do swatches move gradually toward lower chroma?",
+      "Which pair produced the most convincing neutral?"
+    ],
+    [
+      "Choose three pigments plus paper white or white paint; make a short mixing test first.|Arrange two or three objects and sketch the main shapes and values.|Paint the still life using only the selected pigments, mixing both vivid and muted colors.|Record the palette and compare the finished colors with the objects.",
+      "One limited-palette still life and pigment swatches.",
+      "Does the painting remain coherent despite the restricted palette?",
+      "What did the limited palette help you discover about mixing?"
+    ],
+    [
+      "Place one object in a consistent position and make two comparable sketches.|Observe it in daylight and paint the main light and shadow colors.|Repeat under warm indoor light, keeping viewpoint and local object color constant where possible.|Compare hue shifts, shadow temperatures and values; note the lighting conditions.",
+      "Two labeled lighting studies.",
+      "Are the lighting differences visible while the object remains identifiable?",
+      "How did the light source alter the apparent local color?"
+    ],
+    [
+      "Set a white object beside a saturated colored object under one lamp.|Identify where the colored surface reflects light onto the white object, especially within the shadow family.|Paint the white object using observed reflected hues, keeping direct light brighter.|Compare with a small study or observation made after moving the colored object away.",
+      "One reflected-light painting and comparison notes.",
+      "Is bounced color visible without flattening the shadow structure?",
+      "Where was reflected color strongest and why?"
+    ],
+    [
+      "Choose a landscape with foreground, middle ground and background.|Plan a three-value thumbnail and mix separate palette groups for the depth zones.|Paint distant forms with observed reductions in contrast and saturation; adjust edge softness where appropriate.|Add foreground detail selectively and compare the overall sense of depth.",
+      "One landscape and a depth-planning thumbnail.",
+      "Are the three depth zones distinguishable without rigid color formulas?",
+      "Which value or saturation change created the strongest depth?"
+    ],
+    [
+      "Choose one subject and repeat the same composition four times in small frames.|Plan four distinct palettes, for example warm, cool, complementary and limited or analogous.|Make small painted studies while preserving the value structure. Label each palette.|Compare mood and harmony; choose which relationships to develop next week.",
+      "Four labeled palette studies.",
+      "Are the palettes visibly different while the subject remains consistent?",
+      "Which palette best serves your intended mood?"
+    ],
+    [
+      "Review the four palette studies and choose a common composition for the final series.|Prepare four comparable surfaces and mix the intended palettes before painting.|Complete each painting with consistent subject and value structure while varying hue, chroma and temperature.|Display them together and write a comparative reflection on the visual effects and your choices.",
+      "Four completed paintings and a comparative reflection.",
+      "Do color decisions, rather than composition changes, distinguish the series?",
+      "Which palette was most successful and what evidence supports that judgment?"
+    ]
+  ],
+  [
+    [
+      "Gather available watercolor papers, brushes and pigments; label materials on a test sheet.|Test dry and wet paper, thin and thick paint, and several brush sizes or shapes.|Observe absorption, granulation, staining and drying behavior; annotate differences after drying.",
+      "One labeled materials test sheet.",
+      "Are the tests controlled enough to compare materials?",
+      "Which paper and brush combination worked best for your intended marks?"
+    ],
+    [
+      "Practice thin-to-thick tapered lines using pressure changes.|Make broad washes with a loaded brush, then compare drier marks and smaller controlled shapes.|Repeat with different brush angles and water loads; label successful combinations.",
+      "One brush-control sheet showing tapered strokes, washes and shapes.",
+      "Are marks intentional and repeatable?",
+      "Which change in pressure or water load improved control?"
+    ],
+    [
+      "Divide paper into three small sky panels and prepare the same pigment mixture.|Wet each panel to a different moisture level: glossy wet, evenly damp and nearly dry.|Apply the same colors and observe diffusion, soft edges and blooms; let the panels dry flat.",
+      "Three labeled sky studies.",
+      "Are the moisture conditions and resulting effects distinguishable?",
+      "At which moisture level did you get the desired sky transition?"
+    ],
+    [
+      "Choose a leaf and a simple building detail from life or a clear reference.|Sketch both lightly on dry paper and plan reserved highlights.|Apply controlled watercolor shapes to dry paper, allowing adjacent areas to dry before adding crisp details.|Compare edges and adjust only where needed.",
+      "Two wet-on-dry studies.",
+      "Are important edges crisp, controlled and appropriate to the subject?",
+      "Where did waiting for a wash to dry improve the result?"
+    ],
+    [
+      "Prepare three equal areas on watercolor paper and mix enough paint before beginning.|Make a flat wash with overlapping strokes, a graded wash by gradually diluting the pigment, and a variegated wash by introducing a second color.|Keep a wet bead where appropriate, then allow all samples to dry and annotate streaks, blooms or successful transitions.",
+      "Three labeled wash samples.",
+      "Are the flat, graded and variegated effects clearly distinct?",
+      "What caused the most noticeable unevenness?"
+    ],
+    [
+      "Sketch a simple tonal subject and paint a light first layer.|Allow it to dry completely, then add middle and dark transparent layers while preserving lighter passages.|On scrap paper test six pairs of transparent glazes, noting pigment order and dry results.",
+      "One three-layer tonal study and six labeled glazing tests.",
+      "Do the underlying colors remain visible and values deepen without muddiness?",
+      "Which glaze combination produced the clearest color change?"
+    ],
+    [
+      "Divide a sheet into texture swatches and prepare several moisture levels.|Try dry brush across paper texture, stippling, splattering and intentional blooms.|Repeat selected marks with different water loads and pigment concentration; label the technique and a possible subject application.",
+      "One labeled texture sampler.",
+      "Are textures distinct and controllable rather than accidental?",
+      "Which texture would you use for a natural surface and why?"
+    ],
+    [
+      "On scrap paper test lifting damp and dried pigment with a clean brush or cloth.|Apply masking fluid according to product instructions to dry paper; allow it to dry before painting, and remove only after the wash dries.|Paint a simple highlighted object using reserved paper, lifting or masking where appropriate; avoid damaging the surface.",
+      "Lifting/masking tests and one highlighted object study.",
+      "Are highlights clean and the paper surface intact?",
+      "Which highlight-preservation method suited your pigment and paper best?"
+    ],
+    [
+      "Choose an observational painting subject and sketch three alternative crops.|Simplify each thumbnail into large light, middle and dark shapes; mark reserved whites.|Select a composition and make two small color studies with different palette or lighting choices.",
+      "Three value thumbnails and two color studies.",
+      "Do the thumbnails clarify focal point and highlight placement?",
+      "Which composition is strongest before color is added?"
+    ],
+    [
+      "Arrange a small still life and choose a limited pigment palette.|Make a value sketch, reserve highlights and paint the lightest washes first.|Let layers dry before glazing middle and dark values; refine edges and details selectively.",
+      "One layered still life plus planning sketch.",
+      "Do layers build form while preserving transparency and light?",
+      "Which layer made the biggest improvement in depth?"
+    ],
+    [
+      "Test waterproof ink on scrap paper; let it dry and brush water over it to confirm compatibility.|Sketch a subject, then use pen lines selectively to describe contours and texture.|Add watercolor washes while preserving important highlights and line clarity.|Make a preliminary sketch for the final painting, using the successful combination.",
+      "One ink-and-watercolor study and final-project sketch.",
+      "Does ink support the washes rather than overwhelm them?",
+      "Where did the two media work especially well together?"
+    ],
+    [
+      "Choose a subject from life and review last week's sketch or earlier thumbnails.|Plan the composition, reserve highlights and test your palette on scrap paper.|Build transparent washes from light to dark, using controlled wet/dry techniques and selective detail.|Save sketches and color studies, and write a short process reflection identifying one successful and one difficult technique.",
+      "One finished watercolor, preparatory studies and process reflection.",
+      "Are composition, values, edges and transparency intentional?",
+      "Which technique developed most during this course?"
+    ]
+  ]
+];
