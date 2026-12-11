@@ -1811,3 +1811,307 @@ const guidedAssignmentsPart1=[
     ]
   ]
 ];
+
+const guidedAssignmentsPart2=[
+  [
+    [
+      "Choose fifteen pose references, preferably clothed figures or a drawing session.|Set a timer for ten 30–60 second poses. Capture the line of action and main masses rather than outlines.|Draw five more poses for two minutes each, adding weight, torso tilt and simplified limbs.",
+      "Fifteen timed gesture drawings.",
+      "Does each pose communicate movement and weight?",
+      "Which gesture captured the action most clearly?"
+    ],
+    [
+      "Select six standing references showing different weight distributions.|Find the supporting foot, center of gravity and tilt of the shoulders and hips.|Draw the gestures and simplified torso masses; mark the weight-bearing foot and line of action on each.",
+      "Six annotated standing poses.",
+      "Does each figure appear stable or intentionally off balance?",
+      "How did the supporting foot influence the pose?"
+    ],
+    [
+      "Choose three clothed figure references with different body types or poses.|Measure each figure's head height, overall height, shoulder width and major joint positions; use the actual reference rather than a fixed ideal.|Block in the figures from simple volumes, then correct proportions before adding clothing details.",
+      "Three measured figure drawings with landmarks.",
+      "Are individual proportions consistent with the references?",
+      "Which landmark helped you correct a proportion error?"
+    ],
+    [
+      "Select eight reference poses with varied torso bends and rotations.|Simplify the rib cage and pelvis into two volumes; mark their centerlines and tilt.|Connect the volumes with a flexible spine or gesture line, then compare the amount of twist and compression.",
+      "Eight rib cage and pelvis studies.",
+      "Do the two masses show believable tilt and connection?",
+      "Which pose made the relationship between the volumes clearest?"
+    ],
+    [
+      "Choose six limb references, including arms and legs at different angles.|Mark the major joints and bone directions before adding simple cylinders or tapered forms.|Check foreshortening and overlaps; lightly add the main muscle masses without drawing every detail.",
+      "Six limb construction studies.",
+      "Are joints placed convincingly and cylinder axes consistent?",
+      "Where did foreshortening challenge your construction?"
+    ],
+    [
+      "Use a reliable anatomy reference to sketch a simplified full skeleton.|Establish skull, rib cage, pelvis, spine and the major long bones and joints.|Label visible bony landmarks such as clavicles, elbows, iliac crests, knees and ankles; check their relative positions.",
+      "One annotated simplified skeleton.",
+      "Are the major bones and landmarks positioned accurately?",
+      "Which skeletal landmark is most useful in your figure drawing?"
+    ],
+    [
+      "Select four poses that clearly show different muscle actions.|Sketch the underlying bones and joint positions first, then add large muscle masses.|Annotate the major visible muscle groups and indicate how movement affects their form; verify names against an anatomy resource.",
+      "Four annotated anatomy studies.",
+      "Do muscle masses follow the skeleton and action rather than appear as isolated shapes?",
+      "Which muscle group changed most noticeably between poses?"
+    ],
+    [
+      "Choose six head references including front, profile, three-quarter, upward and downward views.|Construct a cranium and jaw with centerline, brow line and facial planes.|Place features lightly according to the head's rotation; compare proportions and correct before rendering.",
+      "Six constructed heads.",
+      "Do facial guidelines turn consistently around the head?",
+      "Which viewpoint was hardest to construct?"
+    ],
+    [
+      "Gather references of eyes, noses, mouths and ears from front, three-quarter and side views.|Construct each feature as a simple volume before adding contours.|Draw three views of each feature; use a consistent light direction and shade the planes.",
+      "Twelve facial-feature studies: three views of each of four features.",
+      "Do features appear three-dimensional and anatomically plausible?",
+      "Which feature improved most when you simplified its planes?"
+    ],
+    [
+      "Choose a mirror or self-portrait reference with clear lighting.|Make three small thumbnails varying crop, expression or value emphasis.|Choose one and construct the head, establish large value masses and refine facial features and edges selectively.",
+      "Three thumbnails and one focused self-portrait.",
+      "Is the expression readable and the likeness supported by proportion and value?",
+      "Which value or edge decision contributed most to the expression?"
+    ],
+    [
+      "Choose a clothed figure reference and a self-portrait setup.|Plan pose, crop and lighting with quick thumbnails. Establish the figure gesture and head construction.|Develop both drawings from large masses to details; reserve time to check proportions and edges.",
+      "One finished figure study and one self-portrait.",
+      "Do gesture, proportion and value work together in both pieces?",
+      "How did your figure and portrait drawing processes differ?"
+    ],
+    [
+      "Choose a consenting sitter or a suitable reference of another person.|Make a measured block-in, then establish the light and shadow groups before refining features.|Compare likeness with the reference and adjust proportions, values and edges; present this portrait with the previous figure and self-portrait.",
+      "One finished portrait and a three-piece presentation with reflection.",
+      "Does the portrait convey individual characteristics rather than a generic face?",
+      "What did you learn about likeness across the three works?"
+    ]
+  ],
+  [
+    [
+      "Select an Egyptian or Mesopotamian artwork from a reliable museum or assigned source.|Record its title, date, material, origin and source; describe observable features before interpreting them.|Write about its function, audience or cultural context using evidence and distinguish documented facts from your interpretation.",
+      "A roughly 200-word analysis with source credit.",
+      "Does the analysis connect visual evidence to historical context?",
+      "Which observation changed your initial interpretation?"
+    ],
+    [
+      "Choose one Greek sculpture and one Roman portrait from reliable sources.|Record title, date, material and source for both images; compare pose, proportions, expression and surface treatment.|Explain how cultural ideals, patronage or political purpose may account for differences, citing evidence.",
+      "Two credited images and a written comparison.",
+      "Are similarities and differences specific and supported?",
+      "Which visual choice most clearly communicates cultural purpose?"
+    ],
+    [
+      "Select two works from distinct Asian and Indigenous American traditions.|Identify each work's specific culture, date, materials and documented function rather than treating either tradition as uniform.|Compare formal qualities and context; avoid assuming that similar motifs have identical meanings.",
+      "Two credited works and a written comparison.",
+      "Are interpretations grounded in each work's own cultural context?",
+      "What assumption did your research help you reconsider?"
+    ],
+    [
+      "Choose a Byzantine mosaic or medieval illuminated manuscript from the assigned resources.|Make a small analytical sketch showing composition, ornament or iconography; label key features.|Research the work's material, religious or political function and intended setting; write a brief contextual explanation.",
+      "One annotated sketch and contextual analysis with source credit.",
+      "Does the sketch clarify how the work communicates meaning?",
+      "How did the material or setting influence the artwork?"
+    ],
+    [
+      "Choose a specific Islamic artwork or architectural feature from a reliable source.|Describe its material, ornament, geometry or calligraphy and document its date and region.|Trace one documented historical connection through trade, patronage, technology or cross-cultural influence.",
+      "One visual analysis and a sourced historical connection.",
+      "Is the connection supported rather than inferred from resemblance alone?",
+      "How does the object's material reveal its historical context?"
+    ],
+    [
+      "Select two Renaissance works and record their artist, title, date and sources.|Compare composition, subject, patronage and treatment of space.|For one work, draw a diagram of its horizon, orthogonals and vanishing point or explain a different spatial method if applicable.",
+      "Two-work comparison and one perspective diagram.",
+      "Does your diagram explain the actual spatial organization?",
+      "How did perspective influence the viewer's experience?"
+    ],
+    [
+      "Choose one Baroque work with strong lighting and one Rococo composition.|Sketch the major light and dark masses in the Baroque work; identify movement and focal point.|Compare the Rococo work's palette, ornament, composition and documented social context.",
+      "One lighting diagram and written comparison with sources.",
+      "Does the comparison distinguish formal differences from historical interpretation?",
+      "Which use of light or ornament most shaped the mood?"
+    ],
+    [
+      "Select one Romantic and one Realist work; record their sources and historical context.|Compare subject matter, emotional tone, composition and the artists' treatment of ordinary life or nature.|Make a small original study borrowing a formal approach from one work; label the inspiration.",
+      "Written comparison and one inspired study.",
+      "Is the connection between your study and the historical work clear?",
+      "Which artistic approach changed how you depicted your subject?"
+    ],
+    [
+      "Choose an Impressionist work and a Post-Impressionist work.|Compare brush marks, color relationships, light, composition and historical context.|Make a small painting study applying one observed color or brushwork technique without claiming it as an original historical work.",
+      "Two-work comparison and one painted study.",
+      "Are differences in brushwork and color supported by observations?",
+      "Which technique was most challenging to translate into practice?"
+    ],
+    [
+      "Choose two distinct modern art movements and one representative work from each.|Research the movements' historical contexts and stated aims; compare shape, color, space and representation.|Explain at least two formal differences and connect them to the artists' contexts, with source credits.",
+      "Written comparison of two movements and two credited examples.",
+      "Are the movements distinguished accurately and not treated as a single style?",
+      "Which modern artistic decision challenged your expectations?"
+    ],
+    [
+      "Choose a contemporary artwork from a credible artist, museum or exhibition source.|Describe its medium, installation or display context and the issues it addresses; distinguish interpretation from documented intent.|Select three artists from separate historical periods for next week's comparison and record potential sources.",
+      "One contemporary analysis and a three-artist research shortlist.",
+      "Does your analysis account for context, audience and medium?",
+      "How did the contemporary work change your understanding of visual culture?"
+    ],
+    [
+      "Review the three artists selected last week and gather reliable sources for each.|Develop a comparative thesis and organize evidence by theme or formal quality rather than writing three unrelated biographies.|Write 500–700 words with citations, then create an original artwork inspired by one formal or conceptual approach; explain the connection.",
+      "A cited 500–700 word comparison, original artwork and explanation.",
+      "Is the thesis supported by visual and historical evidence?",
+      "Which historical approach most influenced your original work?"
+    ]
+  ],
+  [
+    [
+      "Select a natural object with interesting form and texture and place it under consistent light.|Make a measured block-in, group the large values, and build graphite layers gradually.|Refine edges and texture only where they support form; preserve clean highlights and compare against the subject.",
+      "One sustained graphite study.",
+      "Does texture support the form rather than flatten it?",
+      "Which layering technique improved the value range?"
+    ],
+    [
+      "Choose a simple subject and prepare two sheets suitable for charcoal.|Use broad charcoal masses and lift highlights with an appropriate eraser.|Create one study with predominantly soft edges and another emphasizing selected hard edges; compare the results.",
+      "Two tonal charcoal studies.",
+      "Do both studies show form while demonstrating distinct edge treatments?",
+      "Which edge approach best conveyed the subject?"
+    ],
+    [
+      "Test graphite and charcoal separately and together on scrap paper; vary pressure and layering order.|Note adhesion, smudging, value range and how the paper responds to erasing.|Choose the most successful combination and complete a tonal drawing using both materials.",
+      "One mixed-media test sheet and one finished tonal drawing.",
+      "Are the materials integrated without unwanted smudging or loss of contrast?",
+      "Which layering order worked best?"
+    ],
+    [
+      "Prepare a line-weight chart using your pen or several nib sizes.|Choose three natural objects and sketch their main contours lightly before inking.|Use heavier marks for selected overlaps or emphasis and lighter marks for delicate or receding details.",
+      "One line-weight chart and three ink drawings.",
+      "Does line variation communicate depth and structure?",
+      "Where did a lighter line improve the drawing?"
+    ],
+    [
+      "Make eight labeled ink texture swatches using combinations of parallel lines, cross-hatching, stippling and varied marks.|Choose a small subject and plan the light and shadow masses before adding ink.|Use the direction and density of marks to develop texture and volume, reserving highlights.",
+      "Eight texture swatches and one small finished ink illustration.",
+      "Do marks follow the form and produce a coherent value hierarchy?",
+      "Which texture technique gave the most convincing surface?"
+    ],
+    [
+      "Choose one plant you can observe closely and safely.|Draw it from three angles, beginning with its overall growth pattern and major proportions.|Label visible structures such as stem, leaf arrangement, veins and petals where present; avoid inventing hidden details.",
+      "Three observational plant drawings with labels.",
+      "Are the growth patterns and structures consistent across views?",
+      "Which angle revealed a structure you previously missed?"
+    ],
+    [
+      "Select one leaf and one flower, ideally from life.|Measure their silhouettes and sketch veins, petal arrangements and overlapping forms.|Develop graphite value and selectively add ink for structural detail; test line weight on scrap paper first.",
+      "One detailed leaf study and one detailed flower study.",
+      "Do veins, overlaps and shading describe the plant convincingly?",
+      "How did the choice of graphite versus ink affect the detail?"
+    ],
+    [
+      "Choose a landscape and make four small value thumbnails with different crops or focal points.|Group large masses and simplify distant textures; select the strongest thumbnail.|Observe a natural object from the scene or a related reference and make a detailed study.",
+      "Four landscape thumbnails and one natural-object study.",
+      "Do the thumbnails read clearly with few details?",
+      "What did the detailed object study reveal that the thumbnails omitted?"
+    ],
+    [
+      "Choose four combinations of graphite, charcoal, ink and watercolor using compatible materials.|Test each on labeled scrap paper, varying application order and water or pressure.|Compare value, texture, adhesion and control; choose a preferred combination for later work.",
+      "Four labeled mixed-media samples and a brief selection rationale.",
+      "Are your choices based on actual material tests?",
+      "Which unexpected effect might become part of your visual style?"
+    ],
+    [
+      "Choose a simple story, memory or imagined scene and list its essential objects or symbols.|Gather and credit visual references for setting, objects and figures as needed.|Draw three alternative thumbnails using scale, placement and lighting to suggest the narrative; choose one concept.",
+      "Three thumbnails and one credited reference sheet.",
+      "Can the viewer infer a story from the visual arrangement?",
+      "Which visual element communicates the narrative most clearly?"
+    ],
+    [
+      "Choose a theme and establish shared constraints such as palette, motif, format or line quality.|Plan three related illustrations in thumbnails using at least two traditional media across the series.|Test material combinations and begin the first two illustrations; keep preliminary sketches.",
+      "Three illustration plans and two works in progress.",
+      "Do the planned pieces share a recognizable visual language without becoming identical?",
+      "Which constraint helped you unify the series?"
+    ],
+    [
+      "Review all three illustration plans and finish the works using at least two traditional media.|Display them side by side and revise inconsistencies in palette, value or mark-making as needed.|Write a short series statement explaining the theme, materials and shared visual choices; document the finished pieces.",
+      "Three finished illustrations and a short series statement.",
+      "Does the collection feel coherent while each piece stands on its own?",
+      "What visual language emerged across the collection?"
+    ]
+  ],
+  [
+    [
+      "Gather ten previous artworks or clear images of them.|Make a simple inventory noting medium, subject, palette, composition and recurring interests.|Group the works by recurring themes or choices and identify strengths and challenges supported by examples.",
+      "An inventory of ten works and a short strengths/themes/challenges analysis.",
+      "Are your conclusions based on patterns across actual work?",
+      "Which recurring choice surprised you?"
+    ],
+    [
+      "Select an artist whose work connects to your interests and use reliable sources.|Analyze one work's process, formal decisions and context; identify a technique you want to learn.|Make a clearly labeled technique study rather than presenting a copy as your original work; credit the source.",
+      "One short artist analysis and one credited technique study.",
+      "Does the study demonstrate a specific learned technique?",
+      "How might you adapt the technique into your own voice?"
+    ],
+    [
+      "Begin with a list of ten possible concepts drawn from experiences, questions or interests.|Use words, mind maps or rough sketches to expand each idea; consider available media and time.|Select three concepts with strong personal relevance and visual potential; explain why each is worth developing.",
+      "Ten concept ideas and three developed candidates.",
+      "Are the selected concepts specific enough to develop visually?",
+      "Which idea has the strongest personal meaning?"
+    ],
+    [
+      "Choose one of your three concepts and gather relevant images, colors, textures and objects.|Organize references on a board; credit external sources and separate inspiration from work you intend to reproduce.|Draw six small thumbnails exploring different compositions and identify promising directions.",
+      "One credited reference board and six thumbnails.",
+      "Do the references support the concept rather than dictate a copied design?",
+      "Which reference led to an unexpected compositional idea?"
+    ],
+    [
+      "Choose a personal story or theme and identify visual symbols that express it.|Plan several arrangements, considering context, placement and relationships between symbols.|Create an original symbolic artwork and write a brief explanation of the visual decisions.",
+      "One original artwork and an explanation of symbolism.",
+      "Do the symbols work together as a coherent visual narrative?",
+      "Which symbol changed meaning during development?"
+    ],
+    [
+      "Define the central idea of a collection and choose a consistent medium, palette, format or visual motif.|Plan six to eight pieces with distinct compositions or subjects that support the shared direction.|Create a thumbnail for each piece and note the materials, constraints and intended variations.",
+      "A six-to-eight-piece collection plan with thumbnails.",
+      "Does the collection balance unity and variety?",
+      "Which constraint is most useful for keeping the series coherent?"
+    ],
+    [
+      "Review your collection plan and choose two or three works to begin.|Prepare references, surfaces and materials; block in the main composition of each work before refining details.|Work on the pieces in parallel and save photographs or notes of meaningful iterations.",
+      "Two or three works in progress and a process record.",
+      "Are the works developing in the shared direction without becoming repetitive?",
+      "What did comparing works in progress reveal?"
+    ],
+    [
+      "Review the existing works and identify two or three additional pieces to develop.|Continue production using the established constraints while responding to discoveries from earlier pieces.|Compare the new work with earlier pieces and revise at least one area that strengthens the collection.",
+      "Two or three additional works in progress and evidence of earlier refinements.",
+      "Does new work extend the idea while retaining coherence?",
+      "Which discovery prompted you to revise an earlier piece?"
+    ],
+    [
+      "Display the series together and describe each work before judging it.|Evaluate the shared theme, visual hierarchy, technical execution and consistency; identify specific weaknesses.|Choose at least two pieces to revise, record intended changes, and compare before-and-after results.",
+      "A written series critique and two documented revisions.",
+      "Are revisions tied to specific evidence rather than vague dissatisfaction?",
+      "Which revision made the greatest difference to the collection?"
+    ],
+    [
+      "Review your collection and list its main ideas, materials and methods.|Draft a 150–250 word artist statement explaining what the work explores, how it was made and why the choices matter.|Write a separate concise factual biography, including only relevant experience; edit both for clarity and accuracy.",
+      "A 150–250 word artist statement and concise biography.",
+      "Does the statement explain the work while the biography describes the artist?",
+      "Which sentence most clearly communicates your artistic intention?"
+    ],
+    [
+      "Finish remaining works and inspect each for presentation quality.|Photograph or scan each piece using even light, accurate color and straight alignment; crop consistently without distorting the art.|Record title, medium, dimensions and date for each piece; arrange the images in a provisional portfolio sequence.",
+      "Documented artwork images, complete metadata and a provisional sequence.",
+      "Are images accurate, consistently presented and correctly labeled?",
+      "Which presentation change made your work easier to understand?"
+    ],
+    [
+      "Select six to eight finished works and arrange them in a purposeful sequence.|Finalize your artist statement and biography, check image quality and artwork metadata, and assemble the portfolio in your preferred format.|Review the complete presentation and write a reflection identifying three specific next learning goals.",
+      "A six-to-eight-work portfolio, artist statement and final reflection.",
+      "Does the portfolio communicate a coherent body of work and your artistic development?",
+      "What three learning goals will guide your next body of work?"
+    ]
+  ]
+];
+const guidedAssignments=[...guidedAssignmentsPart1,...guidedAssignmentsPart2];
+for(let ci=0;ci<courses.length;ci++)for(let wi=0;wi<courses[ci].weeks.length;wi++){
+ const [steps,deliverables,selfCheck,reflectionPrompt]=guidedAssignments[ci][wi];
+ Object.assign(courses[ci].weeks[wi],{steps:steps.split("|"),deliverables,selfCheck,reflectionPrompt});
+}
