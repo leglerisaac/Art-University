@@ -2115,3 +2115,477 @@ for(let ci=0;ci<courses.length;ci++)for(let wi=0;wi<courses[ci].weeks.length;wi+
  const [steps,deliverables,selfCheck,reflectionPrompt]=guidedAssignments[ci][wi];
  Object.assign(courses[ci].weeks[wi],{steps:steps.split("|"),deliverables,selfCheck,reflectionPrompt});
 }
+
+// Design electives: append after the original eight courses' enrichment passes.
+// All existing published course and assignment IDs remain unchanged.
+const designVideoSources={
+  "fundamentals": [
+    "LearnFree — Beginning Graphic Design: Fundamentals",
+    "YqQx75OPRa0"
+  ],
+  "layout": [
+    "LearnFree — Beginning Graphic Design: Layout & Composition",
+    "a5KYlHNKQB8"
+  ],
+  "color": [
+    "LearnFree — Beginning Graphic Design: Color",
+    "_2LLXnUdUIc"
+  ],
+  "type": [
+    "LearnFree — Beginning Graphic Design: Typography",
+    "sByzHoiYFX0"
+  ],
+  "images": [
+    "LearnFree — Beginning Graphic Design: Images",
+    "MELKuexR3sQ"
+  ],
+  "brand": [
+    "LearnFree — Beginning Graphic Design: Branding & Identity",
+    "l-S2Y3SF3mM"
+  ],
+  "stylescape": [
+    "The Futur — How To Design Brand Identity Stylescapes",
+    "lGmPCutgI2o"
+  ],
+  "identity": [
+    "The Futur — Identity Design: Branding",
+    "pR7tMnKghDs"
+  ],
+  "logo": [
+    "Satori Graphics — My ENTIRE Logo Design Process (Works Every Time!)",
+    "KU5T3HlCxPw"
+  ],
+  "logo2": [
+    "Satori Graphics — The ONLY Logo Design Tutorial You'll Ever Need! (Professional Reveals All)",
+    "Nj8awGyr_oE"
+  ],
+  "grid": [
+    "Satori Graphics — Learn EVERY Graphic Design Grid In 8 Minutes!",
+    "gUzkRue28VI"
+  ],
+  "composition": [
+    "Satori Graphics — The FULL 2026 Guide To Layout & Composition For Designers!",
+    "PKfZ1gnVJ44"
+  ],
+  "hierarchy": [
+    "Satori Graphics — The FULL Guide To Visual Hierarchy (Fix Your Design Balance)",
+    "5yjYe9aDSBM"
+  ],
+  "vector": [
+    "June Escalada — Vector vs Raster Images (What's the Difference? When to Use Which)",
+    "dBSekRc5ESo"
+  ],
+  "inkscape": [
+    "Skills Factory — Inkscape: Tutorial for Beginners in 13 Minutes",
+    "rFYQW2DCM2I"
+  ],
+  "contrast": [
+    "Pimp my Type — FIX Color Contrast: Accessibility in Web & UI Design",
+    "gdohlUn7fVQ"
+  ],
+  "infographic": [
+    "Flux Academy — Create custom infographics (Adobe Illustrator Tutorial)",
+    "hYKQTAqQTp0"
+  ],
+  "charts": [
+    "Venngage — How to Pick the RIGHT Charts For Your Data",
+    "aUk4npRmjL8"
+  ],
+  "campaign": [
+    "Adobe Express — Creating a Brand Identity",
+    "_YkWys5hJj4"
+  ],
+  "print": [
+    "Imprimerie À Réaction — GRAPHIC DESIGN: Preparing a file for printing (Illustrator & InDesign)",
+    "8AhKx94dKUg"
+  ],
+  "export": [
+    "Print Design Academy — Export a Print-Ready PDF from InDesign (2025 Tutorial)",
+    "_yMYl0yWEfU"
+  ],
+  "portfolio": [
+    "The Futur — Design Portfolio Review: Young Guns 2 Episode 2",
+    "UJo7a_9IGBM"
+  ],
+  "portfolio2": [
+    "The Futur — Designer as Entrepreneur, Going Beyond Design: CSUN Portfolio review",
+    "ur4V9tKfvaA"
+  ],
+  "history": [
+    "Domestika — History of Typography",
+    "Oo5LCXPkkhc"
+  ],
+  "typecourse": [
+    "Envato — The Ultimate Guide to Typography | FREE COURSE",
+    "yAuUDyUC-GM"
+  ],
+  "anatomy": [
+    "Envato — A to Z of Typography: Tips, Tricks, and Hacks!",
+    "RExxbsp4NiI"
+  ],
+  "classify": [
+    "Envato — Typography Basics: Typeface Classification | FREE COURSE",
+    "YekEQIJ-J5U"
+  ],
+  "tracking": [
+    "Satori Graphics — The BEST Way To Understand Tracking & Kerning Typography",
+    "vo34Vp6_vkA"
+  ],
+  "leading": [
+    "Graphic Design How To — Kerning, tracking and leading: what's the difference?",
+    "31cEE0FbO8c"
+  ],
+  "rules": [
+    "The Futur — Typography Tutorial: 10 rules to help you rule type",
+    "QrNi9FmdlxY"
+  ],
+  "critique": [
+    "The Futur — Typography Critique Week 2: Two Weights, One pt. Size",
+    "vZUiUXKqVQA"
+  ],
+  "setting": [
+    "Leo Rivero — Typography Tips for Graphic Design Students Tutorial",
+    "WRAy2mkIBOo"
+  ],
+  "webtype": [
+    "Envato — Web Typography Fundamentals",
+    "UiIPER_Kwss"
+  ],
+  "text": [
+    "BONT — 15 rules to adjust typography like a pro (Web Design tutorial)",
+    "273iUvw2ljw"
+  ],
+  "editorial": [
+    "Stephen Kelman — InDesign: Grid Systems Tutorial for Editorial Layout Design",
+    "_2LRY_gJ4YQ"
+  ],
+  "baseline": [
+    "Stephen Kelman — InDesign: Working with Modular Baseline Grids",
+    "KtgygB-gvFo"
+  ],
+  "posters": [
+    "The Futur — How To Use Type: Typography Posters Review & Critique Part 1",
+    "YQO5WaWAfuI"
+  ],
+  "licensing": [
+    "Jeremy Mura — Font licensing 101 for graphic designers",
+    "LUJsT-V8rgs"
+  ]
+};
+for(const [key,[title,watchId]] of Object.entries(designVideoSources)){
+ resources["design_"+key]=[title,"https://www.youtube.com/watch?v="+watchId,"Video lesson"];
+}
+const designElectives=[
+  {
+    "id": "ART 203",
+    "title": "Graphic Design and Visual Communication",
+    "category": "Design",
+    "level": "Intermediate",
+    "icon": "▦",
+    "color": "#275f74",
+    "description": "Develop visual communication skills through creative briefs, layout, color, typography, vector illustration, branding, infographics, campaign systems and print/digital production.",
+    "materials": "Sketchbook, pencil, computer, vector and layout tools (e.g. free Inkscape and Scribus), optional image editor and printer. Paid Adobe software is not required. Keep source files and exports on your own storage.",
+    "refs": [
+      "fundamentals",
+      "layout",
+      "color",
+      "brand",
+      "vector",
+      "inkscape"
+    ],
+    "review": "portfolio",
+    "weeks": [
+      [
+        "Design as visual communication",
+        "Design solves a communication problem for a specific audience. Define the message, purpose and constraint before making stylistic choices. Visual form is successful when it helps someone understand or act.",
+        "Analyze three examples and design a simple event announcement for a fictional community workshop.",
+        "fundamentals layout hierarchy",
+        "Study design elements, composition and reading order. Identify where the eye begins and where it goes next.",
+        "Collect three different public-facing designs for reference and write their likely audience, message and intended action; do not copy their layouts.|Invent a community workshop and write a one-sentence objective, audience, event name, date, location and call to action.|Sketch six small black-and-white layouts using boxes and simple text; change scale, position and balance rather than decoration.|Develop one sketch into a letter-size announcement. Show it to someone or view it at thumbnail size and revise the reading order.",
+        "Three annotated references, a brief, six thumbnails and one revised letter-size design (PDF or PNG).",
+        "Can a viewer quickly identify the event, date and next action without your explanation?",
+        "Which change helped the announcement communicate its purpose most effectively, and why?"
+      ],
+      [
+        "Creative briefs, research and concepts",
+        "A brief converts an ambiguous request into a testable objective. Moodboards establish a visual direction, while divergent thumbnails explore several possible solutions.",
+        "Develop a client-style brief and two visual directions for a fictional independent café, bookshop or community organization.",
+        "identity stylescape logo",
+        "Watch the identity distinction, visual-direction demonstration and logo workflow through research and early concepts. Focus on audience, research and alternatives.",
+        "Choose one fictional organization and describe its audience, objective, personality, deliverables and constraints in 150 words or less.|Review five organizations serving similar audiences and note recurring colors, type and visual cues; identify one opportunity to stand apart.|Assemble two contrasting moodboards with credited references, three adjectives and a proposed palette/type direction for each.|Sketch eight possible concepts, four per direction. Choose a direction and write three reasons that connect it to the brief.",
+        "One brief, five research notes, two moodboards, eight sketches and a short rationale.",
+        "Are the two directions visibly distinct and both plausible responses to the audience and brief?",
+        "What did the research change about your first instinct, and how did you avoid copying a reference?"
+      ],
+      [
+        "Layout and visual hierarchy",
+        "Size, weight, proximity, contrast and negative space control reading order. Alignment creates relationships between elements even without visible boundaries.",
+        "Use the same copy to produce three poster layouts with different hierarchies.",
+        "layout composition hierarchy",
+        "Study alignment, spacing, visual weight, points of interest and purposeful white space.",
+        "Write short fictional exhibition copy: title, subtitle, date, venue, and one call to action. Keep it identical in all versions.|Use only black, white and one gray; create three layouts prioritizing the title, date or key message in turn.|Align elements to a consistent edge or grid and group related information with spacing.|Shrink each to 25% and conduct a five-second reading test. Revise the strongest design and annotate the hierarchy.",
+        "Three poster drafts plus one revised poster and reading-order annotations.",
+        "Is the intended first, second and third read apparent without relying on color?",
+        "Which layout communicates best for a passing viewer, and which design decisions explain that result?"
+      ],
+      [
+        "Color systems and accessibility",
+        "A design palette assigns roles to colors rather than treating all colors equally. Value contrast supports legibility; information should not depend on color alone.",
+        "Create an accessible visual palette and apply it to two versions of a promotional graphic.",
+        "color contrast hierarchy",
+        "Study palette relationships, value contrast and accessible text/UI contrast. Use the contrast lesson to check text and non-color signals.",
+        "Choose a fictional event and create three palettes of three to five colors with distinct moods; label background, text and accent roles.|Select one palette and produce a light and dark promotional card using the same copy.|Check common text/background pairs with a contrast checker (aim for at least 4.5:1 for normal-sized digital text and 3:1 for large text). Replace failing pairs.|Inspect both in grayscale and add a text label, shape or pattern wherever color alone conveys meaning. Record the final color values.",
+        "Three palette studies, two revised card designs and a palette sheet with color values and contrast results.",
+        "Can the card be read clearly in grayscale and are important normal-text color pairs at least 4.5:1?",
+        "Which color decision changed after testing readability, and how did it affect the intended mood?"
+      ],
+      [
+        "Typography for graphic designers",
+        "Type choices convey a voice as well as words. Limit families, establish roles and make differences in type size and weight intentional.",
+        "Create a typographic flyer and a companion social graphic using a consistent type system.",
+        "type rules typecourse critique",
+        "Review type terminology, functional versus expressive type, type families and font combinations (type course sections 2.2 and 4.1–4.2). Watch the critique for hierarchy and spacing.",
+        "Choose two openly licensed typefaces or use a single family with several weights. Record each family and its license source.|Define a title, subtitle, body and small-detail style with sizes, weights and line spacing.|Create two flyer concepts from the same copy and choose the strongest. Adapt its hierarchy to a square social image without squeezing the text.|Print or view the flyer at actual size and the social image on a phone-size canvas; correct awkward spacing and weak contrast.",
+        "Two flyer concepts, a final flyer, matching square graphic and four-role type style sheet.",
+        "Do title, body and supporting information look deliberately related and remain legible in both formats?",
+        "Where did type choice contribute to tone, and where did restraint improve clarity?"
+      ],
+      [
+        "Vector illustration and image selection",
+        "Vector art uses scalable paths; raster images use pixels and need enough resolution at their intended size. Consistent shapes, strokes and image treatment build a visual language.",
+        "Create a four-icon vector set and two image-led compositions.",
+        "vector inkscape images fundamentals",
+        "Study bitmap/vector differences, basic drawing and node-editing tools, image quality and the design elements that support consistent icons.",
+        "Choose four related concepts for your fictional organization. Draw three silhouette thumbnails for each.|Build four original vector icons on identical square artboards using consistent stroke or fill, corner treatment and optical scale.|Export the set as SVG and PNG; inspect at both small and large size and correct awkward nodes or details.|Choose one original photograph or an appropriately licensed photo; record the source and make two crop/layout variations with one icon and a headline.",
+        "Four editable vector icons, SVG/PNG exports, two photo compositions and source credit.",
+        "Do the icons remain recognizable at small size, feel like a family, and use images with adequate resolution and documented permission?",
+        "Which aspect of the vector set required optical correction instead of exact geometric matching?"
+      ],
+      [
+        "Grid systems and editorial composition",
+        "Grids create consistent margins, columns and spacing. A layout may span several columns or intentionally break a grid to emphasize information while retaining structure.",
+        "Design a two-page editorial spread for a short original article.",
+        "grid composition layout editorial",
+        "Compare column, modular and asymmetrical grids; watch the editorial grid demonstration for applying margins and gutters.",
+        "Write or supply 250–400 words of original article copy and choose two original or openly licensed images; create image credits.|Sketch a two-page spread using a two-column and a four-column approach. Mark margins, gutters and image spans.|Build the chosen spread with running text, headline, byline, captions and page numbers. Use paragraph styles or consistently recorded formatting.|Inspect the pages at actual size and in thumbnail view. Correct awkward line breaks, spacing, alignment and image crops.",
+        "Two grid thumbnails, final two-page spread as PDF, and a grid overlay or screenshot.",
+        "Are alignment, gutters and margins consistent, and do the headline, images and body guide the reader smoothly?",
+        "Which grid constraints improved your layout, and where did you choose to depart from them?"
+      ],
+      [
+        "Logo design and visual identity",
+        "A logo is a recognizable identifier within a broader identity system. Simplicity, distinction and adaptability matter more than decoration.",
+        "Design an original logo system for the fictional organization established earlier.",
+        "brand logo logo2 vector",
+        "Follow the logo project from audience research through sketching, vector refinement, testing and presentation. Review the longer tutorial's concept and presentation sections.",
+        "Reopen your week 2 brief and list five visual requirements for the mark. Sketch at least twelve different symbol or wordmark ideas.|Select three concepts and redraw them in black and white. Evaluate each for relevance, distinctiveness, silhouette and readability.|Build one editable vector mark with primary, compact and reversed variants. Test at 24 pixels, on a dark background and in a one-color print mockup.|Create a page showing the logo variants, a clear-space rule, minimum test size and two misuse examples.",
+        "Twelve sketches, three developed concepts, editable final vector mark, exported variants and a logo usage sheet.",
+        "Is the mark recognizable in monochrome and at small size without resembling a reference logo?",
+        "What made your final mark more suitable for the organization than the rejected directions?"
+      ],
+      [
+        "Information design and infographics",
+        "Information design makes comparisons and relationships understandable. Chart form should match the question; scales, units, labels and sources keep the message accurate.",
+        "Build an infographic using a small, transparent dataset.",
+        "charts infographic hierarchy contrast",
+        "Study chart selection, infographic construction, hierarchy and contrast. Focus on how labels, units and visual encodings affect understanding.",
+        "Choose a low-stakes question, such as your own weekly sketching time, and collect 5–8 labeled values with units. Clearly mark invented practice data if used.|Sketch a bar chart and one alternative suited to your question; select the one that makes comparison easiest.|Build a one-page infographic with a headline, chart, labels, units, source/date note and short takeaway. Use a zero baseline for ordinary bars and avoid decorative distortion.|Ask someone to identify the main takeaway or conduct your own reading test. Check every plotted value against the source and refine contrast and spacing.",
+        "Data table, two chart thumbnails, final infographic and an accuracy/readability checklist.",
+        "Can a viewer identify the main comparison, values and units without guessing, and is every value represented truthfully?",
+        "How did the chart type, hierarchy or labels change the interpretation of the information?"
+      ],
+      [
+        "Campaigns and adaptable design systems",
+        "A campaign repeats a recognizable visual language across different contexts. A system specifies rules and roles, rather than making every format an identical crop.",
+        "Create a mini campaign for the fictional organization using your logo and palette.",
+        "brand campaign stylescape hierarchy",
+        "Review identity systems, the brand-template demonstration, visual direction and hierarchy across varied formats.",
+        "Define one campaign objective and a short message. Choose your previous logo, type roles, palette and image treatment.|Sketch a portrait poster, square social graphic and wide digital banner as separate compositions; note how each context changes the reading order.|Build all three formats using the same visual system but adjust scale, placement and copy length to each format.|Place the three designs side by side and revise inconsistencies in spacing, voice, type and color. Make a one-page style guide.",
+        "Three finished campaign assets, three sketches and a one-page campaign style guide.",
+        "Do all formats feel related while remaining readable and effective in their own dimensions?",
+        "Which rule unified the campaign most strongly, and which component needed the most adaptation?"
+      ],
+      [
+        "Production, print and digital delivery",
+        "Production translates a design into reliable files. Print work needs the requested bleed, margins, image resolution and color profile; digital work needs correct dimensions, file format and legibility.",
+        "Prepare a production-ready package for your campaign with print and digital exports.",
+        "print export vector images",
+        "Study bleed, safe margins, color modes, image resolution and PDF export; review vector and raster formats. Apply equivalent controls in the tools you use.",
+        "Choose a print size and write a practice printer specification, such as 8.5 × 11 inches, 0.125-inch bleed and 300 ppi for raster images at final size; use an actual printer's specification if available.|Set up the poster to the specified trim and bleed; check safe margins, missing images, type, image resolution and requested color profile. Extend background art to the bleed.|Export a PDF with the bleed and requested settings using a print-capable application. Reopen it and check trim, text, images and page dimensions. Mark it a proof if the tool cannot meet the requested output profile.|Export a digital PNG or JPG at the agreed pixel size and any vector artwork as SVG. Name files clearly and retain editable source files with image/font license notes.",
+        "One print PDF/proof, at least two digital exports, editable source files and a production checklist.",
+        "Can another person identify and open the correct files, and does the print proof meet the stated specification or clearly flag exceptions?",
+        "Which production issue would have been easiest to miss without preflight, and what is your new workflow check?"
+      ],
+      [
+        "Final graphic design portfolio project",
+        "A design case study demonstrates the problem, decision process, iterations and final deliverables. The final presentation should show both visual quality and evidence of effective communication.",
+        "Complete a coherent brand and campaign case study for your fictional organization.",
+        "logo2 campaign portfolio portfolio2 print",
+        "Review practical logo presentation, identity applications, portfolio critique and print preparation. Revisit the sections that address your final deliverables.",
+        "Revisit your brief, select your strongest identity and campaign assets, and identify three design issues to resolve. Refine them with your self-checks from earlier weeks.|Assemble a 6–10 page case study: brief/audience, research, concept sketches, logo system, style guide, campaign applications, and a final outcome page.|Include final print and digital exports, original editable files, credits and license notes. Explain any production limitations honestly.|Present or review your case study at actual size and in thumbnail view. Revise the sequence and write a concise conclusion about how the results meet the brief.",
+        "6–10 page case-study PDF, logo and style guide, three campaign applications, print/digital files and source/credit notes.",
+        "Does the case study explain decisions, show original process evidence, and demonstrate a consistent, usable system that meets the brief?",
+        "Which design decision best solved the original communication problem, and what would you improve in a real client revision?"
+      ]
+    ]
+  },
+  {
+    "id": "ART 204",
+    "title": "Typography and Letterform Design",
+    "category": "Design",
+    "level": "Intermediate",
+    "icon": "Aa",
+    "color": "#74516b",
+    "description": "Study type history, anatomy, classification, spacing, font pairing, hierarchy, expressive lettering, editorial composition and accessible digital typography.",
+    "materials": "Sketchbook, pencil, computer, licensed fonts (openly licensed fonts are sufficient), vector and layout tools such as Inkscape and Scribus, optional printer. Paid Adobe software is not required. Keep source files and exports on your own storage.",
+    "refs": [
+      "history",
+      "typecourse",
+      "anatomy",
+      "classify",
+      "rules",
+      "licensing"
+    ],
+    "review": "critique",
+    "weeks": [
+      [
+        "History of type and letterform anatomy",
+        "Type evolved through writing, printing and digital technology. Letterform anatomy describes how proportions, terminals and counters affect recognition and character.",
+        "Create a labeled type-anatomy sheet and a short illustrated timeline.",
+        "history typecourse anatomy classify",
+        "Study the history and terminology sections of the Envato course (1.2–1.3, 3.1), the Domestika history lesson, letterform vocabulary and classification.",
+        "Make a timeline with six milestones from movable type through digital type; describe each in your own words and note your sources.|Choose a serif and sans-serif family. Set a sample such as 'Hamburgefontsiv 0123' large enough to examine the letters.|Label baseline, x-height, cap height, ascender, descender, counter, bowl, stem, serif and terminal where visible. Compare the two families.|Draw or trace the outlines of five individual glyphs from a font you are licensed to use for study; annotate differences in proportions and stroke structure.",
+        "A six-point timeline, two labeled anatomy samples and five comparative glyph studies.",
+        "Are labels accurate, distinguishable and placed on actual features rather than guesses?",
+        "Which historical or anatomical distinction most affected how you perceive a typeface?"
+      ],
+      [
+        "Typeface classification and families",
+        "Typefaces are grouped by structural characteristics and historical context. Families provide related weights, widths and styles; classifications are useful descriptions, not fixed rules.",
+        "Build a type classification and family specimen reference sheet.",
+        "classify typecourse anatomy type",
+        "Study type classification and families (type course sections 2.1–2.3), character structure and font terminology.",
+        "Select six typefaces from available, appropriately licensed fonts: old-style serif, transitional or modern serif, slab serif, humanist or geometric sans, a second contrasting sans, and display or script.|Set the same alphabet sample, numerals and short sentence for each at the same apparent size. Label family, category, and three visual traits.|Choose one family and show at least four available weights or styles; compare italic with upright and explain how you would use each.|Arrange the examples on a single reference sheet or two-page spread and add a source/license note for each family.",
+        "Six classified specimens, one family comparison, and source/license notes.",
+        "Can another student use your sheet to tell families apart based on observable traits rather than names alone?",
+        "Which category boundaries were difficult to distinguish, and what evidence informed your classification?"
+      ],
+      [
+        "Kerning, tracking and spacing",
+        "Kerning adjusts spacing between individual letter pairs; tracking changes spacing across a run of text. Optical spacing balances perceived gaps, which are rarely geometrically equal.",
+        "Create before-and-after spacing studies using display words and a short headline.",
+        "tracking leading rules anatomy",
+        "Focus on pair spacing, overall tracking and optical relationships. Compare the type rules lesson with the practical spacing demonstrations.",
+        "Set the words 'AVATAR', 'WAVE', 'TYPE', 'To', 'VA' and one title of your choice in a large serif or sans-serif. Keep a copy of the default version.|Make tight, neutral and loose tracking variations on the title without altering size or weight.|Manually kern at least six awkward pairs in the large words. Compare the visible gaps around diagonals and round shapes and mark adjusted pairs.|Create a final corrected title lockup, compare it at thumbnail and larger size, and label the settings or manual adjustments.",
+        "Six before/after word studies, three tracking variants and one final title lockup.",
+        "Do letter pairs feel evenly spaced by eye without touching or separating unintentionally?",
+        "Which pair needed the most correction, and why was mathematical spacing insufficient?"
+      ],
+      [
+        "Leading, measure and paragraph rhythm",
+        "Readable paragraphs balance line length, line spacing and type size. Paragraph shape, alignment, spacing and consistent baselines influence the flow of continuous reading.",
+        "Typeset the same 200–300 words in four paragraph compositions.",
+        "leading setting text typecourse",
+        "Focus on line height, paragraph width, rags and common typesetting errors; review the type course's 3.2–3.3 sections.",
+        "Write or choose 200–300 words of original or public-domain text. Choose one readable typeface and keep content, size and font constant initially.|Create four variants: narrow/tight, wide/tight, narrow/comfortable and wide/comfortable. Record line length and leading settings; use roughly 45–75 characters per line as a starting point for continuous text.|Choose the best width and compare left aligned and justified settings. Correct conspicuous word gaps, awkward rags, widows and orphans.|Refine one page with a consistent paragraph separation strategy and actual-size reading test. Record font size, column width and leading.",
+        "Four paragraph studies, two alignment comparisons and one polished text page with settings.",
+        "Is continuous reading comfortable, and are the lines and paragraph breaks free from distracting spacing errors?",
+        "Which combination of width and leading felt most natural to read, and what did testing reveal?"
+      ],
+      [
+        "Hierarchy and modular type scales",
+        "A type hierarchy assigns distinct roles to headings, subheadings, body and captions. Repeated styles, spacing and weight can communicate structure with only a few sizes.",
+        "Design an information sheet with three hierarchy approaches and a repeatable type scale.",
+        "type rules critique hierarchy",
+        "Study functional typography, hierarchy, emphasis with weight and scale, and spacing. Pay attention to how the critique solves hierarchy with limited variation.",
+        "Create original copy for a fictional lecture: title, speaker, standfirst, two sections, schedule and contact or call to action.|Use one family and create three compositions: hierarchy by size, hierarchy by weight, and hierarchy by size plus spacing.|Choose one system and define five roles with font size, weight, line spacing and spacing before/after. Use a consistent scale or consciously justify exceptions.|Apply your roles to a second lecture sheet using different copy of similar length and check reading order at both actual and thumbnail size.",
+        "Three hierarchy studies, a five-role type style sheet and a second matching information sheet.",
+        "Is the structure apparent even in grayscale, and can the same type styles be reused on different copy?",
+        "Which change produced the clearest hierarchy with the fewest typographic styles?"
+      ],
+      [
+        "Typeface selection, pairing and licensing",
+        "Choose typefaces for audience, tone and reading conditions. Pairing works through purposeful harmony and contrast; font licensing depends on the actual font and intended use.",
+        "Create three type-pairing systems for a fictional magazine, museum or small business.",
+        "typecourse webtype licensing rules",
+        "Study font selection and pairings (type course 4.1–4.2; web course choosing and pairing sections), typographic roles and licensing. Read the actual license of selected fonts.",
+        "Write a brief describing your audience, desired tone, media and reading needs. Choose six candidate fonts from sources with accessible license terms.|Build three heading/body combinations using the same text; label roles and compare stroke contrast, x-height, proportions and mood.|Test body type at small reading size and headings at larger sizes. Reject pairings that compete or appear unintentionally similar.|Choose one system, document family, weights, sizes and why they work together. Record font source and license terms relevant to your planned print or digital use.",
+        "Three pairing boards, one chosen type system, rationale and a font source/license record.",
+        "Do fonts serve different roles yet feel coherent, and have you verified their permitted uses for your project?",
+        "Which combination best expresses the brief, and what made two apparently attractive choices less appropriate?"
+      ],
+      [
+        "Grids, alignment and baseline rhythm",
+        "A typographic grid aligns content across pages. Column widths, gutters and baseline rhythm make different text blocks relate without making every element identical.",
+        "Build a four-page text-led booklet using a column grid and consistent paragraph styles.",
+        "grid editorial baseline setting",
+        "Study grid families, editorial construction, modular baseline grids and paragraph shape. Translate software demonstrations into your own layout tool as needed.",
+        "Write or select a short permitted article of 400–600 words and divide it into a title, introduction, sections and captions or side notes.|Sketch two alternatives for a four-page booklet, with margins, gutters and one or more columns. Define a body-text baseline interval or consistent line-spacing unit.|Create the booklet with a headline, body, subheads, page numbers and optional captions. Align prose blocks across spreads using the chosen spacing rhythm.|Check the first and last lines of facing columns, overflowing text, widows/orphans and margins. Correct inconsistencies and capture a grid overlay.",
+        "Two grid sketches, a four-page booklet PDF, grid overlay and paragraph style specifications.",
+        "Do facing pages have consistent alignment and rhythm without forced line breaks or crowded columns?",
+        "Where did the grid simplify a decision, and where did the content require flexibility?"
+      ],
+      [
+        "Expressive typography and type posters",
+        "Expressive typography uses the shape and arrangement of words to convey meaning. Even a playful treatment needs a clear focal point and intentional relationship between form and message.",
+        "Build three original typographic posters using a selected short phrase.",
+        "rules posters critique composition",
+        "Study expressive vs functional type, poster critique, visual flow and layout. Apply lessons to your own concept instead of recreating the demonstrations.",
+        "Choose an original short phrase (3–7 words) that suggests motion, emotion or contrast. Write three distinct interpretations of it.|Make nine small black-and-white thumbnails; vary scale, orientation, repetition, negative space or letter placement.|Develop three posters, each representing a different interpretation. Keep the words readable where understanding is necessary; use a deliberate exception only when it supports the idea.|Review the posters at thumbnail and print size. Revise one for focal point, spacing and expressive relationship to the phrase.",
+        "Nine thumbnails, three full-size posters and one refined version with a short concept note.",
+        "Does each version communicate a distinct idea through typography rather than decorative effects alone?",
+        "Which manipulation of letterforms or space communicated the phrase's meaning most convincingly?"
+      ],
+      [
+        "Wordmarks and custom letterforms",
+        "A wordmark is a name arranged as a distinctive typographic identifier. Custom alterations should preserve essential character recognition and be tested at practical sizes.",
+        "Develop an original custom wordmark for a fictional product, event or publication.",
+        "anatomy tracking logo inkscape",
+        "Study letterform features, optical spacing, logo concept refinement and vector path editing. Use the logo demonstration as a process reference.",
+        "Invent a short name and define its audience and three desired qualities. Sketch twelve lettering or type-based treatments without tracing an existing logo.|Choose three directions and refine proportions, terminals and overall silhouette. Make a final version in a vector editor, using original lettering or a font whose license permits the planned use/modification.|Adjust optical spacing and compare black, reversed and small-size versions. Remove details that disappear or cause confusion.|Save an editable master and export SVG/PNG variations. Document the typeface/license or identify the lettering as your own.",
+        "Twelve sketches, three refined directions, final editable wordmark, monochrome/reversed exports and a source note.",
+        "Can the name be recognized at small size, and do custom details support rather than obscure the intended character?",
+        "Which letterform modification improved distinctiveness without harming readability?"
+      ],
+      [
+        "Editorial typography and multi-level text",
+        "Editorial type coordinates titles, body text, captions, quotes and navigational details. Consistent text styles and careful line breaks make complex content approachable.",
+        "Create a two-spread magazine feature using an original or public-domain article.",
+        "editorial baseline setting text",
+        "Review editorial grids, baseline alignment, paragraph shape, small caps and common microtypography problems.",
+        "Prepare 500–700 words of permitted text with title, deck, subheads, a pull quote, byline and captions. Use original or permitted images and keep credits.|Define styles for at least six text roles and a two-spread grid. Develop one bold opening spread and one text-led continuation spread.|Apply styles consistently, align captions to images, and proof punctuation, quotation marks, hyphens, line breaks, widows/orphans and overset or missing text.|Export a four-page PDF and read at intended size. Make corrections and document one important before-and-after change.",
+        "Four-page editorial feature, six-role style sheet, proofing checklist and a before/after detail.",
+        "Are the text roles coherent across spreads, images credited, content complete and long reading passages comfortable?",
+        "What detail-level typesetting issue had the greatest impact on the perceived quality of the entire layout?"
+      ],
+      [
+        "Digital typography and accessible reading",
+        "Screen typography adapts to available space. Readable type size, line height, contrast and flexible text wrapping matter more than fixed visual perfection.",
+        "Build responsive typography mockups for a small article or landing page.",
+        "webtype text contrast typecourse",
+        "Focus on legibility, type scales, text styles, web typesetting and accessible contrast; review common errors from typecourse 3.2–3.3.",
+        "Use 200–350 words of original copy with a heading, subheading, body, link and call to action. Define type styles for each role.|Design mobile (about 360 px) and desktop (about 1200 px) layouts. Use a sensible starting body size (e.g. 16–18 px) and line height, and constrain long desktop lines.|Check text/background contrast: target at least 4.5:1 for normal digital text and 3:1 for large text. Distinguish links through more than color and check that text wraps naturally.|Create a narrow or enlarged-text stress test without clipping. If implementing in HTML/CSS, test browser zoom and wrapping; if using mockups, label this a visual simulation rather than a complete accessibility audit.",
+        "Mobile and desktop mockups, enlarged-text/narrow test, type style table and contrast results.",
+        "Is the content legible and intact at narrow and wide sizes without relying on color alone to distinguish links?",
+        "Which typography decision had to change between screen sizes, and why did that improve reading?"
+      ],
+      [
+        "Final typography specimen and applications",
+        "A type specimen demonstrates a family's structure, range and practical possibilities. A strong project combines technical precision, expressive voice, consistency and thoughtful presentation.",
+        "Create a six-to-eight-page type specimen booklet with two real-world design applications.",
+        "typecourse anatomy posters editorial portfolio",
+        "Revisit classification, anatomy, spacing and pairing; study poster critique, editorial grid construction and portfolio presentation.",
+        "Choose an openly licensed family with a useful character set and several weights or styles. Research its designer or foundry and record factual sources and license.|Plan a six-to-eight-page booklet with cover, anatomy/classification, alphabet and numerals, family range, spacing/text samples and expressive composition. Define the grid and style roles.|Typeset the booklet with live text where possible. Add two coordinated applications such as a type-led poster and article page; check kerning, leading, hierarchy, contrast and actual-size readability.|Export the booklet and applications as PDFs/PNGs, retain editable source files and credits, and present a concise rationale for your type choices. Review and revise before marking complete.",
+        "Six-to-eight-page type specimen PDF, two coordinated applications, editable sources and research/license notes.",
+        "Does the specimen teach the family's features while demonstrating attractive, readable and consistent typesetting in different contexts?",
+        "Which aspect of type did you understand differently by the end of the course, and what skill will you practice next?"
+      ]
+    ]
+  }
+];
+for(const {weeks,review,refs,...course} of designElectives){
+ courses.push({...course,refs:refs.map(k=>"design_"+k),weeks:weeks.map(([title,lesson,task,videoKeys,videoCoverage,steps,deliverables,selfCheck,reflectionPrompt],i)=>{
+  const videoResources=videoKeys.split(" ").map(k=>"design_"+k);
+  return {id:course.id.replace(" ","-")+"-w"+(i+1),number:i+1,title,lesson,task,resource:videoResources[0],reading:videoCoverage,videoCoverage,videoResources,reflectionVideos:[...new Set([...videoResources,"design_"+review])],supplementalResources:[],steps:steps.split("|"),deliverables,selfCheck,reflectionPrompt};
+ })});
+}

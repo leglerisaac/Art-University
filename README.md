@@ -1,6 +1,6 @@
 # Fine Arts Academy
 
-A Canvas-inspired, single-student independent fine arts LMS. Eight courses, 96 weekly lessons, 192 independently checkable studio and reflection assignments.
+A Canvas-inspired, single-student independent fine arts LMS. Ten courses, 120 weekly lessons, 240 independently checkable studio and reflection assignments.
 
 ## Run locally
 Serve the repository root with `python3 -m http.server 8000` and open http://localhost:8000. No dependencies or build step.
@@ -12,7 +12,7 @@ In Settings → Pages choose Deploy from a branch, main, / (root), then Save. Al
 Guest enrollment, progress, notes and calendar entries remain in the current browser. Signed-in profiles synchronize small study records to Cloud Firestore once the database and rules are configured. Firebase Google sign-in is optional and requires project configuration. Signed-in profiles use a local key derived from the Firebase project ID and UID; the original guest data remains under its existing key. Account → Copy guest progress explicitly replaces the signed-in local profile after confirmation, leaving guest data unchanged. Local storage is not secure against anyone with access to the browser. Firestore synchronization is implemented; artwork uploads do not exist yet. Export/import JSON backups in Student profile. Never commit private notes or backups to this public repository.
 
 ## Curriculum
-Edit curriculum.js to add courses or resources. Retain existing course and week IDs and order to preserve progress. Each module has an original concise lesson, suggested resource, studio assignment and reflection. External resource access and book availability vary. This is independent study, not accredited university credit.
+Edit curriculum.js to add courses or resources. Retain existing course and week IDs and order to preserve progress. Each module has an original concise lesson, a curated sequence of specific video lessons, guided studio steps, deliverables, a self-check and a reflection prompt. ART 203 Graphic Design and Visual Communication and ART 204 Typography and Letterform Design are 12-week design electives; assignments can be completed using free design tools. External resource access and book availability vary. This is independent study, not accredited university credit.
 
 ## Architecture
 Plain HTML, CSS and JavaScript intentionally replace a React/Vite build for simple static hosting. Hash routing supports GitHub Pages deep links. Firebase Authentication uses the modular SDK from Google's CDN only when configured. The rest of the site has no external runtime dependencies.
